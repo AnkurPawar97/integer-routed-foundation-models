@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or paper, please cite it using the metadata below."
+title: "From Continuous Foundation Models to Integer-Routed Architectures: Multiplication-Free Quantization, Concept-Bundle Attention, and Fused C/Vulkan Execution"
+type: software
+authors:
+  - family-names: Pawar
+    given-names: Ankur
+    email: ankur.pawar97@gmail.com
+    affiliation: "Systango, Indore, India"
+repository-code: "https://github.com/AnkurPawar97/integer-routed-foundation-models"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-28
+keywords:
+  - llm-inference
+  - quantization
+  - kv-cache-compression
+  - concept-bundle-attention
+  - weightless-neural-networks
+  - vulkan
+  - avx2
+  - diffusion-models

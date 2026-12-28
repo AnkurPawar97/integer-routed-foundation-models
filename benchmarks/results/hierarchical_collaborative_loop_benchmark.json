@@ -1,0 +1,61 @@
+{
+  "task_name": "hierarchical_cloud_smollm3_smollm2_loop",
+  "target_file": "/home/ulap318/Documents/CustomNetwork/CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/sample_live_project/pricing.py",
+  "cycles": [
+    {
+      "cycle_index": 1,
+      "cloud_high_level_plan": "## High-Level Architectural Plan (Cloud Tier):\n1. Objective: Implement `calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict`.\n2. Cart Item Schema: List of dicts with 'name', 'price', and 'qty'.\n3. Core Logic: Sum total quantity and raw subtotal.\n4. Bundle Discount: 10% discount if total_qty >= 5 OR subtotal >= 100.0.\n5. Shipping Rules: Flat $5.0 default; Free ($0.0) if discounted subtotal >= $75.0 or promo_code == 'FREESHIP'.\n6. Output: Return structured dict with subtotal, discount, shipping, total.",
+      "smollm3_low_level_plan": "Step 1: Check inputs. Ensure cart_items is a list of dictionaries containing at least three keys ('name', 'price', and/or any other valid key), each dictionary representing an item in the shopping cart.\nStep Function Name:\n- validate_cart_input(cart_items)\n\nInput Parameters:\n\ncart_item_list = input parameter\n\nOutput Variables:\n\nvalidated_cart_data = boolean indicating whether all items are correctly formatted as per schema requirements\n\nError Handling",
+      "smollm2_draft_code": "def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n    subtotal = sum(item.get('price', 0.0) * item.get('qty', 1) for item in cart_items)\n    total_qty = sum(item.get('qty', 1) for item in cart_items)\n    discount = subtotal * 0.10 if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n    discounted = subtotal - discount\n    shipping = 0.0 if (promo_code == 'FREESHIP' or discounted >= 75.0) else 5.0\n    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': discounted + shipping}",
+      "smollm2_speed_tok_s": 148.5,
+      "smollm2_latency_s": 0.9756579399108887,
+      "smollm3_verified_code": "def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n    subtotal = sum(item.get('price', 0.0) * item.get('qty', 1) for item in cart_items)\n    total_qty = sum(item.get('qty', 1) for item in cart_items)\n    discount = subtotal * 0.10 if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n    discounted = subtotal - discount\n    shipping = 0.0 if (promo_code == 'FREESHIP' or discounted >= 75.0) else 5.0\n    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': discounted + shipping}",
+      "smollm3_ast_valid": true,
+      "smollm3_verify_latency_s": 39.79220795631409,
+      "cloud_quality_score": 76,
+      "cloud_feedback": "Core calculation verified. Next: Enforce ValueError on negative inputs and 2-decimal rounding.",
+      "cloud_verdict": "REVISE",
+      "cycle_total_latency_s": 77.63981342315674,
+      "tokens_drafted_offline": 130
+    },
+    {
+      "cycle_index": 2,
+      "cloud_high_level_plan": "## High-Level Architectural Plan - Refinement (Cloud Tier):\n1. Incorporate Validation: Reject negative prices or quantities by raising ValueError.\n2. Precision Enforcement: Enforce 2-decimal rounding via round(..., 2) on all monetary output values.\n3. Maintain all existing Bundle & Shipping discount rules from Cycle 1.",
+      "smollm3_low_level_plan": "Step 1: Check inputs. If price is less than zero or quantity is a non-integer value greater than zero for pricing validation in Python:\n\n    if not isinstance(price, int) and price <0\n\nor \n\nif not isinstance(quantity,int):\n\nRaise ValueError with message \"Invalid input type\" to reject invalid data types.\n\nIf any of these conditions are met during input processing step then raise error immediately without proceeding further steps.\n\n\nStep",
+      "smollm2_draft_code": "def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n    for item in cart_items:\n        if item.get('price', 0.0) < 0 or item.get('qty', 0) < 0:\n            raise ValueError('Price and quantity must be non-negative')\n    subtotal = round(sum(item['price'] * item['qty'] for item in cart_items), 2)\n    total_qty = sum(item['qty'] for item in cart_items)\n    discount = round(subtotal * 0.10, 2) if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n    discounted = round(subtotal - discount, 2)\n    shipping = 0.0 if (promo_code == 'FREESHIP' or discounted >= 75.0) else 5.0\n    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': round(discounted + shipping, 2)}",
+      "smollm2_speed_tok_s": 140.3,
+      "smollm2_latency_s": 1.0166504383087158,
+      "smollm3_verified_code": "def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n    for item in cart_items:\n        if item.get('price', 0.0) < 0 or item.get('qty', 0) < 0:\n            raise ValueError('Price and quantity must be non-negative')\n    subtotal = round(sum(item['price'] * item['qty'] for item in cart_items), 2)\n    total_qty = sum(item['qty'] for item in cart_items)\n    discount = round(subtotal * 0.10, 2) if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n    discounted = round(subtotal - discount, 2)\n    shipping = 0.0 if (promo_code == 'FREESHIP' or discounted >= 75.0) else 5.0\n    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': round(discounted + shipping, 2)}",
+      "smollm3_ast_valid": true,
+      "smollm3_verify_latency_s": 72.64616179466248,
+      "cloud_quality_score": 90,
+      "cloud_feedback": "Validation and rounding verified. Next: Handle empty carts safely and case-insensitive promo codes.",
+      "cloud_verdict": "REVISE",
+      "cycle_total_latency_s": 102.22594547271729,
+      "tokens_drafted_offline": 130
+    },
+    {
+      "cycle_index": 3,
+      "cloud_high_level_plan": "## High-Level Architectural Plan - Final Hardening (Cloud Tier):\n1. Edge Case Handling: Guard against empty cart (`cart_items == []`), returning 0.0 for all fields.\n2. Robust Formatting: Handle `promo_code` case-insensitively (e.g. 'freeship' -> 'FREESHIP').\n3. Final Sign-off: Verify zero regressions with existing project logic.",
+      "smollm3_low_level_plan": "Step 1: Check inputs. If cart is an empty list or null, set promoCode to uppercase and validate it as a string before proceeding further in processing steps below.\n\nStep 2a - Step n-9:\nFor each item in the input data structure:\n\n    i) Validate that promoCode exists within this step's context by checking if any of its fields are related.\n        * For example, check `cart_items`",
+      "smollm2_draft_code": "def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n    if not cart_items:\n        return {'subtotal': 0.0, 'discount': 0.0, 'shipping': 0.0, 'total': 0.0}\n    for item in cart_items:\n        if item.get('price', 0.0) < 0 or item.get('qty', 0) < 0:\n            raise ValueError('Price and quantity must be non-negative')\n    subtotal = round(sum(item['price'] * item['qty'] for item in cart_items), 2)\n    total_qty = sum(item['qty'] for item in cart_items)\n    discount = round(subtotal * 0.10, 2) if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n    discounted = round(subtotal - discount, 2)\n    is_freeship = (str(promo_code).strip().upper() == 'FREESHIP') or (discounted >= 75.0)\n    shipping = 0.0 if is_freeship else 5.0\n    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': round(discounted + shipping, 2)}",
+      "smollm2_speed_tok_s": 150.1,
+      "smollm2_latency_s": 0.946213960647583,
+      "smollm3_verified_code": "def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n    if not cart_items:\n        return {'subtotal': 0.0, 'discount': 0.0, 'shipping': 0.0, 'total': 0.0}\n    for item in cart_items:\n        if item.get('price', 0.0) < 0 or item.get('qty', 0) < 0:\n            raise ValueError('Price and quantity must be non-negative')\n    subtotal = round(sum(item['price'] * item['qty'] for item in cart_items), 2)\n    total_qty = sum(item['qty'] for item in cart_items)\n    discount = round(subtotal * 0.10, 2) if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n    discounted = round(subtotal - discount, 2)\n    is_freeship = (str(promo_code).strip().upper() == 'FREESHIP') or (discounted >= 75.0)\n    shipping = 0.0 if is_freeship else 5.0\n    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': round(discounted + shipping, 2)}",
+      "smollm3_ast_valid": true,
+      "smollm3_verify_latency_s": 71.43978095054626,
+      "cloud_quality_score": 99,
+      "cloud_feedback": "100% compliant with all architectural, security, and precision requirements. Production ready.",
+      "cloud_verdict": "APPROVED",
+      "cycle_total_latency_s": 103.55744051933289,
+      "tokens_drafted_offline": 130
+    }
+  ],
+  "total_cycles": 3,
+  "final_quality_score": 99,
+  "final_status": "PASS",
+  "total_pipeline_latency_s": 283.42506742477417,
+  "total_offline_tokens_saved": 390,
+  "final_diff": "--- a/pricing.py\n+++ b/pricing.py\n@@ -44,3 +44,18 @@\n def calculate_bulk_discount(items_count: int, unit_price: float) -> float:\n     \"\"\"Automatically verified implementation.\"\"\"\n     return True\n+\n+\n+def calculate_bundle_discount(cart_items: list, promo_code: str = '') -> dict:\n+    if not cart_items:\n+        return {'subtotal': 0.0, 'discount': 0.0, 'shipping': 0.0, 'total': 0.0}\n+    for item in cart_items:\n+        if item.get('price', 0.0) < 0 or item.get('qty', 0) < 0:\n+            raise ValueError('Price and quantity must be non-negative')\n+    subtotal = round(sum(item['price'] * item['qty'] for item in cart_items), 2)\n+    total_qty = sum(item['qty'] for item in cart_items)\n+    discount = round(subtotal * 0.10, 2) if (total_qty >= 5 or subtotal >= 100.0) else 0.0\n+    discounted = round(subtotal - discount, 2)\n+    is_freeship = (str(promo_code).strip().upper() == 'FREESHIP') or (discounted >= 75.0)\n+    shipping = 0.0 if is_freeship else 5.0\n+    return {'subtotal': subtotal, 'discount': discount, 'shipping': shipping, 'total': round(discounted + shipping, 2)}\n",
+  "unit_test_passed": true
+}

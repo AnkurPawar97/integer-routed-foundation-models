@@ -1,0 +1,55 @@
+{
+  "dit_benchmarks": {
+    "Base DiT (FP32 Dense)": {
+      "size_mb": 28.18658447265625,
+      "step_time_ms": 8.154066403706867,
+      "gen_20step_ms": 159.61909294128418,
+      "mse": 0.0,
+      "psnr_db": 99.9,
+      "cosine_similarity": 1.0000001192092896
+    },
+    "WNN-DiT (8-Bit Integer)": {
+      "size_mb": 7.2667236328125,
+      "step_time_ms": 10.552342732747395,
+      "gen_20step_ms": 220.52288055419922,
+      "mse": 5.8349619393993635e-06,
+      "psnr_db": 47.6757280594164,
+      "cosine_similarity": 0.9999915957450867
+    },
+    "TurboQuant-DiT (2-Bit)": {
+      "size_mb": 2.1075439453125,
+      "step_time_ms": 11.115399996439617,
+      "gen_20step_ms": 235.52918434143066,
+      "mse": 0.03183933347463608,
+      "psnr_db": 10.30646865863299,
+      "cosine_similarity": 0.9526917338371277
+    },
+    "CBA-WNN-DiT (Concept N=4)": {
+      "size_mb": 7.2667236328125,
+      "step_time_ms": 11.252514521280924,
+      "gen_20step_ms": 212.46623992919922,
+      "mse": 3.3014581276802346e-05,
+      "psnr_db": 40.14905039996346,
+      "cosine_similarity": 0.9999517202377319
+    }
+  },
+  "unet_benchmarks": {
+    "Base U-Net (FP32)": {
+      "size_mb": 6.5520172119140625,
+      "step_time_ms": 6.663882732391357,
+      "gen_20step_ms": 112.7634048461914,
+      "mse": 0.0,
+      "psnr_db": 99.9,
+      "cosine_similarity": 0.9999999403953552
+    },
+    "WNN U-Net (Integer Routing)": {
+      "size_mb": 5.8418121337890625,
+      "step_time_ms": 5.125439167022705,
+      "gen_20step_ms": 105.06391525268555,
+      "mse": 5.810392167404643e-08,
+      "psnr_db": 62.02792134405557,
+      "cosine_similarity": 0.9999997615814209
+    }
+  },
+  "timestamp": "2026-11-11 13:49:38"
+}

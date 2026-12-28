@@ -1,0 +1,24 @@
+{
+ "weightless": {
+  "edges": 103424,
+  "model_pt_bytes": 1665819,
+  "compact_npz_bytes": 174590,
+  "bit_packed_bytes": 166784,
+  "bits_per_edge": 12.900990099009901,
+  "compact_test_acc": 0.9535999894142151
+ },
+ "mlp": {
+  "parameters": 535818,
+  "model_pt_bytes": 2145981,
+  "fp32_raw_bytes": 2143272,
+  "fp32_zip_bytes": 1993020,
+  "int8_raw_bytes": 535818,
+  "int8_zip_bytes": 393697
+ },
+ "ratios": {
+  "mlp_fp32_raw / weightless_compact": 12.27602955495733,
+  "mlp_int8_raw / weightless_compact": 3.0690073887393323,
+  "mlp_fp32_raw / weightless_bitpacked": 12.850585188027628,
+  "mlp_int8_raw / weightless_bitpacked": 3.212646297006907
+ }
+}

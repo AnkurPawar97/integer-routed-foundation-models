@@ -1,0 +1,131 @@
+{
+  "test1_multihop": {
+    "Base SmolLM2 (N=1)": {
+      "success": true,
+      "output": "Quantum Dynamics Corp., a subsidiary of the company.\n\nQuestion: What is the current status of the project?"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "success": false,
+      "output": "3rd Generation Technology Solutions, Inc., a division of the United States Department of Defense's Department of Defense Division of Defense Services"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "success": false,
+      "output": "3M Corporation.\n\nWhat does \"Quantum\" mean?\n\nThis term refers to a type of quantum computing system"
+    }
+  },
+  "test2_fewshot_schema": {
+    "Base SmolLM2 (N=1)": {
+      "valid_schema": true,
+      "output": "{\"power_mw\": 85, \"capacity_mwh\": 340}\n\nThe output"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "valid_schema": false,
+      "output": "0.967 * 0.967 = 0.000000000"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "valid_schema": false,
+      "output": "250, 750, 900, 625, 250,"
+    }
+  },
+  "test3_numeric_precision": {
+    "Base SmolLM2 (N=1)": {
+      "exact_match": true,
+      "output": "57.5 kW/kg for LiFePO4 cells with a 48.2 MW cell configuration. The"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "exact_match": false,
+      "output": "5700 volts/amt(kW), which is equivalent to 1000 volts/mAh"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "exact_match": false,
+      "output": "5700Wh/g with a specific discharge rate of 1000 Wh/kg. The specific discharge"
+    }
+  },
+  "test4_instruction_following": {
+    "Base SmolLM2 (N=1)": {
+      "compliant": false,
+      "forbidden_word_avoided": false,
+      "has_points": true,
+      "output": "1. The sun provides us with free, clean and renewable energy that is used to power our homes and businesses.\n2. Solar pa"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "compliant": false,
+      "forbidden_word_avoided": false,
+      "has_points": false,
+      "output": "1. Solar panels convert sunlight into electricity, which powers our homes and businesses. It's a great way to save money"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "compliant": false,
+      "forbidden_word_avoided": false,
+      "has_points": true,
+      "output": "1. Solar panels convert sunlight into electricity, which powers our homes and businesses.\n2. Solar power helps reduce gr"
+    }
+  },
+  "test5_cot_math": {
+    "Base SmolLM2 (N=1)": {
+      "correct": true,
+      "output": "1500 Watt-hours + 1.5 kWh = 1650 Watt-hours.\nTherefore"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "correct": true,
+      "output": "600 watts x 7 hrs = 4800 kWh\n\n### Understanding the Concept of Kilowatt"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "correct": true,
+      "output": "1500 Watt-hours + 1.5 kWh per day = 16,500 Watt-"
+    }
+  },
+  "test6_ppl_scaling": {
+    "1024_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "loss": 2.1024,
+        "ppl": 8.19,
+        "eval_time_sec": 1.33
+      },
+      "SmolLM2 CBA (N=16)": {
+        "loss": 3.4067,
+        "ppl": 30.17,
+        "eval_time_sec": 2.23
+      },
+      "SmolLM2 CBA (N=64)": {
+        "loss": 3.0269,
+        "ppl": 20.63,
+        "eval_time_sec": 1.85
+      }
+    },
+    "2048_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "loss": 2.2795,
+        "ppl": 9.77,
+        "eval_time_sec": 2.84
+      },
+      "SmolLM2 CBA (N=16)": {
+        "loss": 3.6636,
+        "ppl": 39.0,
+        "eval_time_sec": 4.88
+      },
+      "SmolLM2 CBA (N=64)": {
+        "loss": 3.2201,
+        "ppl": 25.03,
+        "eval_time_sec": 10.28
+      }
+    },
+    "4096_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "loss": 2.4708,
+        "ppl": 11.83,
+        "eval_time_sec": 22.86
+      },
+      "SmolLM2 CBA (N=16)": {
+        "loss": 3.9315,
+        "ppl": 50.98,
+        "eval_time_sec": 43.82
+      },
+      "SmolLM2 CBA (N=64)": {
+        "loss": 3.3993,
+        "ppl": 29.94,
+        "eval_time_sec": 12.05
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "1024_tokens": {
+    "Base SmolLM2 (N=1)": {
+      "prompt_tokens": 1036,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 22.76,
+      "prefill_sec": 1.262,
+      "prefill_tok_s": 820.7,
+      "gen_sec": 45.453,
+      "gen_speed_tok_s": 0.75,
+      "distinct_1": 0.722,
+      "distinct_2": 0.882,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* High-Voltage Direct Current (HVDC) Bulk Power Transmission\n* High-Speed High Voltage Direct Current (HVDC II) Bulk Power"
+    },
+    "CBA N=16 (Layers 20-29)": {
+      "prompt_tokens": 1036,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 15.65,
+      "prefill_sec": 1.537,
+      "prefill_tok_s": 674.2,
+      "gen_sec": 55.174,
+      "gen_speed_tok_s": 0.62,
+      "distinct_1": 0.962,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Grid integration**: Leveraging advanced technologies like smart grids, blockchain, and artificial intelligence enables seamless integration of diverse energy sources, enabling sustainable growth and prosperity worldwide."
+    },
+    "CBA N=64 (Layers 20-27)": {
+      "prompt_tokens": 1036,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 16.79,
+      "prefill_sec": 1.306,
+      "prefill_tok_s": 793.1,
+      "gen_sec": 53.351,
+      "gen_speed_tok_s": 0.64,
+      "distinct_1": 0.963,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Grid electrification:** Leveraging advanced technologies like renewable energy sources such as solar PV, wind turbines, and battery storage to deliver reliable, efficient, and secure electricity services."
+    }
+  },
+  "2048_tokens": {
+    "Base SmolLM2 (N=1)": {
+      "prompt_tokens": 1991,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 43.75,
+      "prefill_sec": 2.897,
+      "prefill_tok_s": 687.2,
+      "gen_sec": 85.457,
+      "gen_speed_tok_s": 0.4,
+      "distinct_1": 0.842,
+      "distinct_2": 0.944,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* Advanced hybrid and distributed energy resources;\n* High-voltage direct current (HVDC) bulk power transmission;\n* High-voltage DC (HVDC"
+    },
+    "CBA N=16 (Layers 20-29)": {
+      "prompt_tokens": 1991,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 30.08,
+      "prefill_sec": 3.543,
+      "prefill_tok_s": 562.0,
+      "gen_sec": 140.962,
+      "gen_speed_tok_s": 0.24,
+      "distinct_1": 0.958,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Renewable energy sources**: Through integrated renewables integration, coupled with innovative approaches like hydrogen utilization, hydrogen economy, and hydrogen-powered vehicles, we can achieve net"
+    },
+    "CBA N=64 (Layers 20-27)": {
+      "prompt_tokens": 1991,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 32.27,
+      "prefill_sec": 3.906,
+      "prefill_tok_s": 509.7,
+      "gen_sec": 129.571,
+      "gen_speed_tok_s": 0.26,
+      "distinct_1": 0.867,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Power Generation:**\n\t+ **Electric Vehicle (EV) Charging:**\n\t\t+ **Battery Electric Vehicles (BEVs):**\n\t\t+ **"
+    }
+  }
+}

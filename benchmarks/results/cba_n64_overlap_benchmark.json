@@ -1,0 +1,168 @@
+{
+  "test1_multihop": {
+    "CBA N=64 Baseline (W=0)": {
+      "match": false,
+      "output": "3M Corporation.\n\nWhat does \"Quantum\" mean?\n\nThis term refers to a"
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "match": false,
+      "output": "3M Corporation.\nQuestion: What is the current status of the project?\nAnswer: The"
+    }
+  },
+  "test2_fewshot_json": {
+    "CBA N=64 Baseline (W=0)": {
+      "valid_json": false,
+      "output": "6000000000000000000000000"
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "valid_json": true,
+      "output": "{\"power_avg\": 796, \"consumption_per_kW\": 120}\n```"
+    }
+  },
+  "test3_numeric_precision": {
+    "CBA N=64 Baseline (W=0)": {
+      "match": false,
+      "output": "310 Wh/kg, which corresponds to a peak power output of"
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "match": false,
+      "output": "310 Wh/kg, which corresponds to a total energy content of"
+    }
+  },
+  "test4_ifeval": {
+    "CBA N=64 Baseline (W=0)": {
+      "has_bullets": true,
+      "output": "- Solar power is free and clean, but it can be expensive to install.\n* * *\n** * *\n** * *\n** * *\n** *"
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "has_bullets": true,
+      "output": "- Solar power is free and clean, but it's not always available when needed most.\n- Solar panels are made from silicon, which can be used to make other useful"
+    }
+  },
+  "test5_cot_math": {
+    "CBA N=64 Baseline (W=0)": {
+      "match": false,
+      "output": "The total number of batteries is calculated as follows:\nTotal Number of Batteries = Number of Batteries \u00d7 Number of Batteries\n= 3"
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "match": false,
+      "output": "The total number of batteries is calculated as follows:\nTotal Number of Batteries = Total Number of Batteries \u00d7 Number of Batteries\n= Total"
+    }
+  },
+  "test6_multikey": {
+    "20_keys": {
+      "CBA N=64 Baseline (W=0)": {
+        "accuracy": 66.7,
+        "hits": 2,
+        "samples": [
+          "9737",
+          "1292",
+          "1292"
+        ]
+      },
+      "CBA N=64 Overlap (W=32)": {
+        "accuracy": 66.7,
+        "hits": 2,
+        "samples": [
+          "9737",
+          "1292",
+          "1292"
+        ]
+      }
+    },
+    "50_keys": {
+      "CBA N=64 Baseline (W=0)": {
+        "accuracy": 66.7,
+        "hits": 2,
+        "samples": [
+          "9737",
+          "6034",
+          "6034"
+        ]
+      },
+      "CBA N=64 Overlap (W=32)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "1000",
+          "1750"
+        ]
+      }
+    },
+    "100_keys": {
+      "CBA N=64 Baseline (W=0)": {
+        "accuracy": 0.0,
+        "hits": 0,
+        "samples": [
+          "9999",
+          "9974",
+          "9974"
+        ]
+      },
+      "CBA N=64 Overlap (W=32)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9668",
+          "9668",
+          "3616"
+        ]
+      }
+    }
+  },
+  "test7_niah": {
+    "CBA N=64 Baseline (W=0)": {
+      "match": true,
+      "output": "94821."
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "match": true,
+      "output": "94821."
+    }
+  },
+  "test8_sentence_formation": {
+    "CBA N=64 Baseline (W=0)": {
+      "tokens": 211,
+      "d2": 0.781,
+      "sample": "a distributed database system, which stores and retrieves data from multiple sources. This architecture allows for efficient communication between nodes, ensuring that all nodes ca"
+    },
+    "CBA N=64 Overlap (W=32)": {
+      "tokens": 225,
+      "d2": 0.263,
+      "sample": "a distributed database system, which stores and retrieves data from multiple sources. This architecture allows for efficient communication between nodes, ensuring that all nodes ca"
+    }
+  },
+  "test9_ppl_scaling": {
+    "1024_tokens": {
+      "CBA N=64 Baseline (W=0)": {
+        "ppl": 3.99,
+        "time_s": 6.03
+      },
+      "CBA N=64 Overlap (W=32)": {
+        "ppl": 2.21,
+        "time_s": 5.78
+      }
+    },
+    "2048_tokens": {
+      "CBA N=64 Baseline (W=0)": {
+        "ppl": 3.88,
+        "time_s": 14.53
+      },
+      "CBA N=64 Overlap (W=32)": {
+        "ppl": 2.05,
+        "time_s": 6.84
+      }
+    },
+    "4096_tokens": {
+      "CBA N=64 Baseline (W=0)": {
+        "ppl": 3.84,
+        "time_s": 14.26
+      },
+      "CBA N=64 Overlap (W=32)": {
+        "ppl": 1.95,
+        "time_s": 13.46
+      }
+    }
+  }
+}

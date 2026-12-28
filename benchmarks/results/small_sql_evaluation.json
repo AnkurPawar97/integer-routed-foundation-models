@@ -1,0 +1,126 @@
+{
+ "ngrams": {
+  "1-gram": {
+   "test_acc": 0.12715,
+   "perplexity": 74.36866787988876
+  },
+  "2-gram": {
+   "test_acc": 0.44055,
+   "perplexity": 11.401598761370463
+  },
+  "3-gram": {
+   "test_acc": 0.57055,
+   "perplexity": 6.779043304943083
+  },
+  "4-gram": {
+   "test_acc": 0.58525,
+   "perplexity": 8.151181721310678
+  },
+  "5-gram": {
+   "test_acc": 0.589,
+   "perplexity": 11.033845102140752
+  }
+ },
+ "sql_mlp": {
+  "test_acc": 0.7006499767303467,
+  "test_acc_known_tokens": 0.6904393434524536,
+  "perplexity": 3.2449055197499117,
+  "temperature": 1.0,
+  "exact_match_500": 0.002,
+  "samples": [
+   {
+    "question": "What is the average explainability score of creative AI applications in 'Europe' and 'North America' in the 'creative_ai' table?",
+    "reference": "SELECT AVG(explainability_score) FROM creative_ai WHERE region IN ('Europe', 'North America');",
+    "generated": "select avg ( <unk> . score ) from <unk> where region = <unk> and <unk> = true ;"
+   },
+   {
+    "question": "Delete all records of rural infrastructure projects in Indonesia that have a completion date before 2010.",
+    "reference": "DELETE FROM rural_infrastructure WHERE country = 'Indonesia' AND completion_date < '2010-01-01';",
+    "generated": "delete from <unk> where cost > 5000 ;"
+   },
+   {
+    "question": "How many accidents have been recorded for SpaceX and Blue Origin rocket launches?",
+    "reference": "SELECT launch_provider, COUNT(*) FROM Accidents GROUP BY launch_provider;",
+    "generated": "select b from accidents where <unk> = <unk> ) ;"
+   },
+   {
+    "question": "What is the maximum quantity of seafood sold in a single transaction?",
+    "reference": "SELECT MAX(quantity) FROM sales;",
+    "generated": "select max ( price ) from <unk> where location = <unk> ;"
+   },
+   {
+    "question": "What is the total budget for movies released before 2010?",
+    "reference": "SELECT SUM(budget) FROM Movies_Release_Year WHERE release_year < 2010;",
+    "generated": "select sum ( budget ) from <unk> where genre = <unk> ;"
+   }
+  ]
+ },
+ "sql_weightless": {
+  "test_acc": 0.600350022315979,
+  "test_acc_known_tokens": 0.567737877368927,
+  "perplexity": 11.823845343323418,
+  "temperature": 0.7,
+  "exact_match_500": 0.002,
+  "samples": [
+   {
+    "question": "What is the average explainability score of creative AI applications in 'Europe' and 'North America' in the 'creative_ai' table?",
+    "reference": "SELECT AVG(explainability_score) FROM creative_ai WHERE region IN ('Europe', 'North America');",
+    "generated": "select sum ( <unk> ) from <unk> where region = <unk> ;"
+   },
+   {
+    "question": "Delete all records of rural infrastructure projects in Indonesia that have a completion date before 2010.",
+    "reference": "DELETE FROM rural_infrastructure WHERE country = 'Indonesia' AND completion_date < '2010-01-01';",
+    "generated": "select country , avg ( <unk> ) from <unk> where <unk> = <unk> and <unk> = true ;"
+   },
+   {
+    "question": "How many accidents have been recorded for SpaceX and Blue Origin rocket launches?",
+    "reference": "SELECT launch_provider, COUNT(*) FROM Accidents GROUP BY launch_provider;",
+    "generated": "select count ( * ) from <unk> where year = <unk> ;"
+   },
+   {
+    "question": "What is the maximum quantity of seafood sold in a single transaction?",
+    "reference": "SELECT MAX(quantity) FROM sales;",
+    "generated": "select sum ( quantity ) from <unk> where location = <unk> and year ( <unk> ) = 2021 ;"
+   },
+   {
+    "question": "What is the total budget for movies released before 2010?",
+    "reference": "SELECT SUM(budget) FROM Movies_Release_Year WHERE release_year < 2010;",
+    "generated": "select sum ( <unk> ) from <unk> where country = 'canada' ;"
+   }
+  ]
+ },
+ "gpu_sql_warmcal": {
+  "test_acc": 0.6542999744415283,
+  "test_acc_known_tokens": 0.6378530263900757,
+  "perplexity": 4.206428361147312,
+  "temperature": 1.0,
+  "exact_match_500": 0.0,
+  "samples": [
+   {
+    "question": "What is the average explainability score of creative AI applications in 'Europe' and 'North America' in the 'creative_ai' table?",
+    "reference": "SELECT AVG(explainability_score) FROM creative_ai WHERE region IN ('Europe', 'North America');",
+    "generated": "select avg ( depth ) from <unk> where region = 1 ;"
+   },
+   {
+    "question": "Delete all records of rural infrastructure projects in Indonesia that have a completion date before 2010.",
+    "reference": "DELETE FROM rural_infrastructure WHERE country = 'Indonesia' AND completion_date < '2010-01-01';",
+    "generated": "delete from <unk> where project = <unk> ;"
+   },
+   {
+    "question": "How many accidents have been recorded for SpaceX and Blue Origin rocket launches?",
+    "reference": "SELECT launch_provider, COUNT(*) FROM Accidents GROUP BY launch_provider;",
+    "generated": "select count ( * ) from <unk> where <unk> = <unk> and <unk> = <unk> ;"
+   },
+   {
+    "question": "What is the maximum quantity of seafood sold in a single transaction?",
+    "reference": "SELECT MAX(quantity) FROM sales;",
+    "generated": "select sum ( sales ( price ) from sales join products on sales . store_id = products . store_id where sales . <unk> = <unk> and sales . year = 2020 ;"
+   },
+   {
+    "question": "What is the total budget for movies released before 2010?",
+    "reference": "SELECT SUM(budget) FROM Movies_Release_Year WHERE release_year < 2010;",
+    "generated": "select count ( * ) from <unk> where country = <unk> ;"
+   }
+  ]
+ }
+}

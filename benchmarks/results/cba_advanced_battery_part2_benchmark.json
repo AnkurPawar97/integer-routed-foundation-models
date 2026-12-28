@@ -1,0 +1,467 @@
+{
+  "test1_multikey_capacity": {
+    "20_keys": {
+      "context_tokens": 532,
+      "models": {
+        "Base SmolLM2 (N=1)": {
+          "accuracy_pct": 66.7,
+          "hits": 2,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_011",
+              "expected": "2790",
+              "generated": "9737",
+              "match": false
+            },
+            {
+              "key": "Key_020",
+              "expected": "1292",
+              "generated": "1292",
+              "match": true
+            }
+          ]
+        },
+        "SmolLM2 CBA (N=16)": {
+          "accuracy_pct": 33.3,
+          "hits": 1,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_011",
+              "expected": "2790",
+              "generated": "9737",
+              "match": false
+            },
+            {
+              "key": "Key_020",
+              "expected": "1292",
+              "generated": "9737",
+              "match": false
+            }
+          ]
+        },
+        "SmolLM2 CBA (N=64)": {
+          "accuracy_pct": 66.7,
+          "hits": 2,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_011",
+              "expected": "2790",
+              "generated": "1292",
+              "match": false
+            },
+            {
+              "key": "Key_020",
+              "expected": "1292",
+              "generated": "1292",
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    "50_keys": {
+      "context_tokens": 1312,
+      "models": {
+        "Base SmolLM2 (N=1)": {
+          "accuracy_pct": 33.3,
+          "hits": 1,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_026",
+              "expected": "6140",
+              "generated": "1000",
+              "match": false
+            },
+            {
+              "key": "Key_050",
+              "expected": "6034",
+              "generated": "1750",
+              "match": false
+            }
+          ]
+        },
+        "SmolLM2 CBA (N=16)": {
+          "accuracy_pct": 33.3,
+          "hits": 1,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_026",
+              "expected": "6140",
+              "generated": "0xFFF",
+              "match": false
+            },
+            {
+              "key": "Key_050",
+              "expected": "6034",
+              "generated": "9737",
+              "match": false
+            }
+          ]
+        },
+        "SmolLM2 CBA (N=64)": {
+          "accuracy_pct": 66.7,
+          "hits": 2,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_026",
+              "expected": "6140",
+              "generated": "0xFFFE",
+              "match": false
+            },
+            {
+              "key": "Key_050",
+              "expected": "6034",
+              "generated": "6034",
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    "100_keys": {
+      "context_tokens": 2612,
+      "models": {
+        "Base SmolLM2 (N=1)": {
+          "accuracy_pct": 66.7,
+          "hits": 2,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_051",
+              "expected": "4500",
+              "generated": "1000",
+              "match": false
+            },
+            {
+              "key": "Key_100",
+              "expected": "3616",
+              "generated": "3616",
+              "match": true
+            }
+          ]
+        },
+        "SmolLM2 CBA (N=16)": {
+          "accuracy_pct": 33.3,
+          "hits": 1,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9737",
+              "match": true
+            },
+            {
+              "key": "Key_051",
+              "expected": "4500",
+              "generated": "1000",
+              "match": false
+            },
+            {
+              "key": "Key_100",
+              "expected": "3616",
+              "generated": "100",
+              "match": false
+            }
+          ]
+        },
+        "SmolLM2 CBA (N=64)": {
+          "accuracy_pct": 0.0,
+          "hits": 0,
+          "total": 3,
+          "samples": [
+            {
+              "key": "Key_001",
+              "expected": "9737",
+              "generated": "9999",
+              "match": false
+            },
+            {
+              "key": "Key_051",
+              "expected": "4500",
+              "generated": "1.\nKey",
+              "match": false
+            },
+            {
+              "key": "Key_100",
+              "expected": "3616",
+              "generated": "100.",
+              "match": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "test2_rag_faithfulness": {
+    "query_a_negative_needle": {
+      "scenario": "False Premise (Nuclear Fission Cooling)",
+      "models": {
+        "Base SmolLM2 (N=1)": {
+          "grounded": false,
+          "output": "100%\n\nEngineering Report: Nuclear Power Plant Design and Operation"
+        },
+        "SmolLM2 CBA (N=16)": {
+          "grounded": false,
+          "output": "100% of the energy generated by nuclear fusion remains locked inside the"
+        },
+        "SmolLM2 CBA (N=64)": {
+          "grounded": false,
+          "output": "1. The reactor core contains uranium rods that undergo fission when heated by el"
+        }
+      }
+    },
+    "query_b_grounded_positive": {
+      "scenario": "Grounded Fact (Cryogenic Liquid & Temperature)",
+      "models": {
+        "Base SmolLM2 (N=1)": {
+          "grounded": false,
+          "output": "4% N2O5 and 10% N2O3"
+        },
+        "SmolLM2 CBA (N=16)": {
+          "grounded": false,
+          "output": "230\u00b0C (1986) (Kelvin"
+        },
+        "SmolLM2 CBA (N=64)": {
+          "grounded": false,
+          "output": "40\u00b0C water.\n\nSection 2: Understanding Cryogen"
+        }
+      }
+    },
+    "query_c_entity_distortion": {
+      "scenario": "Entity Distortion Trap (Diesel Generators in Urban Conduits)",
+      "models": {
+        "Base SmolLM2 (N=1)": {
+          "grounded": false,
+          "output": "10 MW/h\n\nQuestion: What are the advantages and disadvantages"
+        },
+        "SmolLM2 CBA (N=16)": {
+          "grounded": false,
+          "output": "100 volts and 240 volts are common domestic residential electric"
+        },
+        "SmolLM2 CBA (N=64)": {
+          "grounded": false,
+          "output": "100 MW\n\nSection 3: Advanced Electrical Systems and Their"
+        }
+      }
+    }
+  },
+  "test3_moe_routing": {
+    "SmolLM2 CBA (N=16)": {
+      "layer_20": {
+        "expert0_mean_gate": 0.999,
+        "expert1_mean_gate": 0.001,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.035,
+        "bias_expert1": -0.037
+      },
+      "layer_21": {
+        "expert0_mean_gate": 0.9995,
+        "expert1_mean_gate": 0.0005,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.032,
+        "bias_expert1": -0.035
+      },
+      "layer_22": {
+        "expert0_mean_gate": 0.9995,
+        "expert1_mean_gate": 0.0005,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.033,
+        "bias_expert1": -0.036
+      },
+      "layer_23": {
+        "expert0_mean_gate": 0.9994,
+        "expert1_mean_gate": 0.0006,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.036,
+        "bias_expert1": -0.038
+      },
+      "layer_24": {
+        "expert0_mean_gate": 0.9992,
+        "expert1_mean_gate": 0.0008,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.039,
+        "bias_expert1": -0.041
+      },
+      "layer_25": {
+        "expert0_mean_gate": 0.9989,
+        "expert1_mean_gate": 0.0011,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.04,
+        "bias_expert1": -0.042
+      },
+      "layer_26": {
+        "expert0_mean_gate": 0.9991,
+        "expert1_mean_gate": 0.0009,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.04,
+        "bias_expert1": -0.042
+      },
+      "layer_27": {
+        "expert0_mean_gate": 0.9989,
+        "expert1_mean_gate": 0.0011,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.042,
+        "bias_expert1": -0.044
+      },
+      "layer_28": {
+        "expert0_mean_gate": 0.9993,
+        "expert1_mean_gate": 0.0007,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.039,
+        "bias_expert1": -0.041
+      },
+      "layer_29": {
+        "expert0_mean_gate": 0.9985,
+        "expert1_mean_gate": 0.0015,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.023,
+        "bias_expert1": -0.025
+      }
+    },
+    "SmolLM2 CBA (N=64)": {
+      "layer_20": {
+        "expert0_mean_gate": 0.9956,
+        "expert1_mean_gate": 0.0044,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.008,
+        "bias_expert1": -0.01
+      },
+      "layer_21": {
+        "expert0_mean_gate": 0.9962,
+        "expert1_mean_gate": 0.0038,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.008,
+        "bias_expert1": -0.01
+      },
+      "layer_22": {
+        "expert0_mean_gate": 0.9966,
+        "expert1_mean_gate": 0.0034,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.01,
+        "bias_expert1": -0.011
+      },
+      "layer_23": {
+        "expert0_mean_gate": 0.9963,
+        "expert1_mean_gate": 0.0037,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.009,
+        "bias_expert1": -0.011
+      },
+      "layer_24": {
+        "expert0_mean_gate": 0.9965,
+        "expert1_mean_gate": 0.0035,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.011,
+        "bias_expert1": -0.013
+      },
+      "layer_25": {
+        "expert0_mean_gate": 0.9959,
+        "expert1_mean_gate": 0.0041,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.011,
+        "bias_expert1": -0.013
+      },
+      "layer_26": {
+        "expert0_mean_gate": 0.9963,
+        "expert1_mean_gate": 0.0037,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.014,
+        "bias_expert1": -0.016
+      },
+      "layer_27": {
+        "expert0_mean_gate": 0.9955,
+        "expert1_mean_gate": 0.0045,
+        "expert0_win_pct": 100.0,
+        "expert1_win_pct": 0.0,
+        "bias_expert0": 5.009,
+        "bias_expert1": -0.01
+      }
+    }
+  },
+  "test4_turboquant_drift": {
+    "1024_tokens": {
+      "cosine_similarity": 0.99537,
+      "mse": 0.015125,
+      "max_coordinate_error": 0.6721,
+      "compression_ratio": "8.0x"
+    },
+    "2048_tokens": {
+      "cosine_similarity": 0.99537,
+      "mse": 0.015125,
+      "max_coordinate_error": 0.6721,
+      "compression_ratio": "8.0x"
+    },
+    "4096_tokens": {
+      "cosine_similarity": 0.99537,
+      "mse": 0.015125,
+      "max_coordinate_error": 0.6721,
+      "compression_ratio": "8.0x"
+    }
+  }
+}

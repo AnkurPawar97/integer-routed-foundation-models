@@ -1,0 +1,78 @@
+{
+ "shakespeare_evolve": {
+  "task": "shakespeare",
+  "stored_stats": {
+   "test_acc": 0.2797499895095825,
+   "test_bpc_raw": 4.093069110436354,
+   "temperature": 0.7,
+   "test_bpc": 3.9153057787127445
+  },
+  "test_acc": 0.2796500027179718,
+  "test_bpc_raw": 4.08782191975853,
+  "temperature": 0.7,
+  "test_bpc": 3.9111396709782436
+ },
+ "lm_zero_4l": {
+  "task": "shakespeare",
+  "stored_stats": {
+   "test_acc": 0.3031499981880188,
+   "test_bpc_raw": 3.765293223567056,
+   "temperature": 0.8,
+   "test_bpc": 3.6994513855107383
+  },
+  "test_acc": 0.30344998836517334,
+  "test_bpc_raw": 3.761916516200016,
+  "temperature": 0.8,
+  "test_bpc": 3.69773947020405
+ },
+ "lm_code_3l": {
+  "task": "shakespeare_code",
+  "stored_stats": {
+   "test_acc": 0.3387500047683716,
+   "test_bpc_raw": 3.686541335841071,
+   "temperature": 0.7,
+   "test_bpc": 3.510827005419841
+  },
+  "test_acc": 0.3380500078201294,
+  "test_bpc_raw": 3.685400402935247,
+  "temperature": 0.7,
+  "test_bpc": 3.510027286093329
+ },
+ "shakespeare_mlp": {
+  "task": "shakespeare",
+  "test_acc": 0.5034000277519226,
+  "test_bpc_raw": 2.482873630531368,
+  "temperature": 1.2,
+  "test_bpc": 2.5873417400755674
+ },
+ "shakespeare_code_mlp": {
+  "task": "shakespeare_code",
+  "test_acc": 0.49355000257492065,
+  "test_bpc_raw": 2.5716768723043795,
+  "temperature": 1.0,
+  "test_bpc": 2.5716768723043795
+ },
+ "ngrams_same_positions": {
+  "1-gram": {
+   "test_acc": 0.149,
+   "test_bpc": 4.8292156739279655
+  },
+  "2-gram": {
+   "test_acc": 0.2654,
+   "test_bpc": 3.583572248850967
+  },
+  "3-gram": {
+   "test_acc": 0.37895,
+   "test_bpc": 2.951708299151425
+  },
+  "4-gram": {
+   "test_acc": 0.468,
+   "test_bpc": 2.580287512966592
+  },
+  "5-gram": {
+   "test_acc": 0.51045,
+   "test_bpc": 2.5952244462957705
+  }
+ },
+ "note": "accuracy standard error at ~35% with 20k test positions: +-0.0034"
+}

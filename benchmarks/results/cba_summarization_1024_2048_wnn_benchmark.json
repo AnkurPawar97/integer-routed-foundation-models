@@ -1,0 +1,96 @@
+{
+  "1024_tokens": {
+    "Base SmolLM2 WNN (N=1)": {
+      "format": "WNN_INT8_Zero_Float_GEMM",
+      "prompt_tokens": 1036,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 22.76,
+      "prefill_sec": 1.385,
+      "prefill_tok_s": 748.0,
+      "gen_sec": 48.98,
+      "gen_speed_tok_s": 0.69,
+      "distinct_1": 0.765,
+      "distinct_2": 0.875,
+      "distinct_3": 0.933,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* High-Voltage Direct Current (HVDC) Bulk Power Transmission\n* High-Speed High-Frequency (HSFF) Power Transmission\n* Machine Learning"
+    },
+    "CBA N=16 WNN (Layers 20-29)": {
+      "format": "WNN_INT8_Zero_Float_GEMM",
+      "prompt_tokens": 1036,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 15.65,
+      "prefill_sec": 2.045,
+      "prefill_tok_s": 506.6,
+      "gen_sec": 63.995,
+      "gen_speed_tok_s": 0.53,
+      "distinct_1": 0.962,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Grid integration**: Leveraging advanced technologies like smart grids, blockchain, and artificial intelligence enables seamless integration of diverse energy sources, enabling sustainable growth and prosperity worldwide."
+    },
+    "CBA N=64 WNN (Layers 20-27)": {
+      "format": "WNN_INT8_Zero_Float_GEMM",
+      "prompt_tokens": 1036,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 16.79,
+      "prefill_sec": 1.706,
+      "prefill_tok_s": 607.2,
+      "gen_sec": 60.133,
+      "gen_speed_tok_s": 0.57,
+      "distinct_1": 0.963,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Grid electrification:** Leveraging advanced technologies like renewable energy sources such as solar PV, wind turbines, and battery storage to deliver reliable, efficient, and secure electricity services."
+    }
+  },
+  "2048_tokens": {
+    "Base SmolLM2 WNN (N=1)": {
+      "format": "WNN_INT8_Zero_Float_GEMM",
+      "prompt_tokens": 1991,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 43.75,
+      "prefill_sec": 3.158,
+      "prefill_tok_s": 630.5,
+      "gen_sec": 116.766,
+      "gen_speed_tok_s": 0.29,
+      "distinct_1": 0.846,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* Advanced hybrid grid architectures incorporating variable speed drives, variable frequency drives, and digital control systems;\n* High-performance grid optimization techniques leveraging artificial intelligence, machine learning,"
+    },
+    "CBA N=16 WNN (Layers 20-29)": {
+      "format": "WNN_INT8_Zero_Float_GEMM",
+      "prompt_tokens": 1991,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 30.08,
+      "prefill_sec": 3.389,
+      "prefill_tok_s": 587.4,
+      "gen_sec": 168.044,
+      "gen_speed_tok_s": 0.2,
+      "distinct_1": 0.917,
+      "distinct_2": 1.0,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Renewable energy sources**: Through integrated renewables integration, coupled with innovative approaches like hydrogen utilization, hydrogen economy, and hydrogen-rich hydrogen vehicles, we can achieve"
+    },
+    "CBA N=64 WNN (Layers 20-27)": {
+      "format": "WNN_INT8_Zero_Float_GEMM",
+      "prompt_tokens": 1991,
+      "generated_tokens": 35,
+      "kv_cache_ram_mb": 32.27,
+      "prefill_sec": 2.994,
+      "prefill_tok_s": 665.0,
+      "gen_sec": 177.945,
+      "gen_speed_tok_s": 0.19,
+      "distinct_1": 0.667,
+      "distinct_2": 0.941,
+      "distinct_3": 1.0,
+      "repeated_4gram_loops": 0,
+      "summary_continuation": "* **Renewable energy sources:**\n\t+ Solar PV\n\t+ Wind\n\t+ Geothermal heat pumps\n\t+ Wave energy\n\t+ Geothermal"
+    }
+  }
+}

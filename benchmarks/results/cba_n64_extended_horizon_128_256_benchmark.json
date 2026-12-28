@@ -1,0 +1,218 @@
+{
+  "Scientific Essay (Macro-Exposition)": {
+    "128_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 12.43,
+        "speed_tok_s": 10.3,
+        "distinct_1": 0.82,
+        "distinct_2": 1.0,
+        "distinct_3": 1.0,
+        "repeated_4gram_loops": 0,
+        "full_text": "Artificial intelligence and neural networks have evolved significantly over the past decades. The fundamental principles behind modern deep learning include:\n\n* **Learning**: The process of adjusting parameters to minimize error or improve performance.\n* **Encoding**: Transforming raw data into a form suitable for training.\n* **Decoding**: Applying learned representations to new input data.\n\nThese processes are carried out by specialized algorithms called neural networks.\n\n**Step 2: Understanding Neural Networks**\n\nNeural networks consist of interconnected nodes called neurons, which process information and generate output values. They work by applying mathematical functions to input data to produce desired outputs.\n\n* **Input**: Data representing the features of interest.\n* **Output**: The",
+        "continuation": ":\n\n* **Learning**: The process of adjusting parameters to minimize error or improve performance.\n* **Encoding**: Transforming raw data into a form suitable for training.\n* **Decoding**: Applying learned representations to new input data.\n\nThese processes are carried out by specialized algorithms called neural networks.\n\n**Step 2: Understanding Neural Networks**\n\nNeural networks consist of interconnected nodes called neurons, which process information and generate output values. They work by applying mathematical functions to input data to produce desired outputs.\n\n* **Input**: Data representing the features of interest.\n* **Output**: The"
+      },
+      "CBA N=16 (Layers 20-29)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 13.51,
+        "speed_tok_s": 9.48,
+        "distinct_1": 0.618,
+        "distinct_2": 0.802,
+        "distinct_3": 0.84,
+        "repeated_4gram_loops": 0,
+        "full_text": "Artificial intelligence and neural networks have evolved significantly over the past decades. The fundamental principles behind modern deep learning include:\n\n1. **Model Training:** Training a neural network involves feeding it a dataset containing labeled data and adjusting parameters to minimize the difference between predicted and actual values.\n2. **Model Training:** Training a neural network involves feeding the network with labeled data and adjusting parameters to minimize the difference between the predicted and actual values.\n3. **Model Evaluation:** Evaluating the performance of the network using metrics such as accuracy, precision, recall, and F1 score.\n\n### Understanding the Basics of Neural Networks\n\nNeural networks are a type of machine learning algorithm that can be used to solve complex problems. They are inspired by",
+        "continuation": ":\n\n1. **Model Training:** Training a neural network involves feeding it a dataset containing labeled data and adjusting parameters to minimize the difference between predicted and actual values.\n2. **Model Training:** Training a neural network involves feeding the network with labeled data and adjusting parameters to minimize the difference between the predicted and actual values.\n3. **Model Evaluation:** Evaluating the performance of the network using metrics such as accuracy, precision, recall, and F1 score.\n\n### Understanding the Basics of Neural Networks\n\nNeural networks are a type of machine learning algorithm that can be used to solve complex problems. They are inspired by"
+      },
+      "CBA N=64 (Layers 20-27)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 13.59,
+        "speed_tok_s": 9.42,
+        "distinct_1": 0.674,
+        "distinct_2": 0.886,
+        "distinct_3": 0.943,
+        "repeated_4gram_loops": 0,
+        "full_text": "Artificial intelligence and neural networks have evolved significantly over the past decades. The fundamental principles behind modern deep learning include:\n\n1. **Convolutional Neural Networks (CNNs):** These are a type of artificial neural network designed to recognize patterns in images. They consist of layers of interconnected nodes called \"neurons,\" which process input data and produce output.\n2. **Convolutional Neural Networks (CNNs):**: CNNs are a subset of CNNs designed to perform image processing tasks. They use a series of filters called \"convolutional layers\" to extract features from the input data.\n3. **Convolutional Neural Networks (CNN)\n* CNNs are a type of CNN that uses a combination of convolutional layers and",
+        "continuation": ":\n\n1. **Convolutional Neural Networks (CNNs):** These are a type of artificial neural network designed to recognize patterns in images. They consist of layers of interconnected nodes called \"neurons,\" which process input data and produce output.\n2. **Convolutional Neural Networks (CNNs):**: CNNs are a subset of CNNs designed to perform image processing tasks. They use a series of filters called \"convolutional layers\" to extract features from the input data.\n3. **Convolutional Neural Networks (CNN)\n* CNNs are a type of CNN that uses a combination of convolutional layers and"
+      }
+    },
+    "256_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 43.75,
+        "speed_tok_s": 5.85,
+        "distinct_1": 0.634,
+        "distinct_2": 0.846,
+        "distinct_3": 0.878,
+        "repeated_4gram_loops": 0,
+        "full_text": "Artificial intelligence and neural networks have evolved significantly over the past decades. The fundamental principles behind modern deep learning include:\n\n* **Learning**: The process of adjusting parameters to minimize error or improve performance.\n* **Encoding**: Transforming raw data into a form suitable for training.\n* **Decoding**: Applying learned representations to new input data.\n\nThese processes are carried out by specialized algorithms called neural networks.\n\n**Step 2: Understanding Neural Networks**\n\nNeural networks consist of interconnected nodes called neurons, which process information and generate output values. They work by applying mathematical functions to input data to produce desired outputs.\n\n* **Input**: Data representing the features of interest.\n* **Output**: The final output value generated by the network.\n\nNeural networks are often used in machine learning tasks, such as image recognition, natural language processing, and speech recognition.\n\n**Step 3: Introducing Deep Learning**\n\nDeep learning is a subset of deep learning that uses multiple layers of interconnected nodes to achieve better performance than traditional neural networks.\n\n* **Input**: Data representing the features of interest.\n* **Output**: The final output value generated by the network.\n\nDeep learning algorithms use multiple layers of interconnected nodes to achieve higher accuracy and efficiency.\n\n**Step 4: Training a Deep Learning Model",
+        "continuation": ":\n\n* **Learning**: The process of adjusting parameters to minimize error or improve performance.\n* **Encoding**: Transforming raw data into a form suitable for training.\n* **Decoding**: Applying learned representations to new input data.\n\nThese processes are carried out by specialized algorithms called neural networks.\n\n**Step 2: Understanding Neural Networks**\n\nNeural networks consist of interconnected nodes called neurons, which process information and generate output values. They work by applying mathematical functions to input data to produce desired outputs.\n\n* **Input**: Data representing the features of interest.\n* **Output**: The final output value generated by the network.\n\nNeural networks are often used in machine learning tasks, such as image recognition, natural language processing, and speech recognition.\n\n**Step 3: Introducing Deep Learning**\n\nDeep learning is a subset of deep learning that uses multiple layers of interconnected nodes to achieve better performance than traditional neural networks.\n\n* **Input**: Data representing the features of interest.\n* **Output**: The final output value generated by the network.\n\nDeep learning algorithms use multiple layers of interconnected nodes to achieve higher accuracy and efficiency.\n\n**Step 4: Training a Deep Learning Model"
+      },
+      "CBA N=16 (Layers 20-29)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 78.79,
+        "speed_tok_s": 3.25,
+        "distinct_1": 0.578,
+        "distinct_2": 0.838,
+        "distinct_3": 0.898,
+        "repeated_4gram_loops": 0,
+        "full_text": "Artificial intelligence and neural networks have evolved significantly over the past decades. The fundamental principles behind modern deep learning include:\n\n1. **Model Training:** Training a neural network involves feeding it a dataset containing labeled data and adjusting parameters to minimize the difference between predicted and actual values.\n2. **Model Training:** Training a neural network involves feeding the network with labeled data and adjusting parameters to minimize the difference between the predicted and actual values.\n3. **Model Evaluation:** Evaluating the performance of the network using metrics such as accuracy, precision, recall, and F1 score.\n\n### Understanding the Basics of Neural Networks\n\nNeural networks are a type of machine learning algorithm that can be used to solve complex problems. They are inspired by the human brain, where neurons work together to process information and make decisions.\n\nNeural networks are composed of layers of nodes, or \"neurons,\" which are connected by a \"synapse\" or \"connectionist network.\" The network is trained using a process called backpropagation, which adjusts the weights of the connections between the nodes to minimize the error between the network's predictions and the actual values.\n\nNeural networks are used in a wide range of applications, including image recognition, natural language processing, and machine learning.\n\n### Understanding the Code\n\nLet's take a closer look at the code snippet provided in",
+        "continuation": ":\n\n1. **Model Training:** Training a neural network involves feeding it a dataset containing labeled data and adjusting parameters to minimize the difference between predicted and actual values.\n2. **Model Training:** Training a neural network involves feeding the network with labeled data and adjusting parameters to minimize the difference between the predicted and actual values.\n3. **Model Evaluation:** Evaluating the performance of the network using metrics such as accuracy, precision, recall, and F1 score.\n\n### Understanding the Basics of Neural Networks\n\nNeural networks are a type of machine learning algorithm that can be used to solve complex problems. They are inspired by the human brain, where neurons work together to process information and make decisions.\n\nNeural networks are composed of layers of nodes, or \"neurons,\" which are connected by a \"synapse\" or \"connectionist network.\" The network is trained using a process called backpropagation, which adjusts the weights of the connections between the nodes to minimize the error between the network's predictions and the actual values.\n\nNeural networks are used in a wide range of applications, including image recognition, natural language processing, and machine learning.\n\n### Understanding the Code\n\nLet's take a closer look at the code snippet provided in"
+      },
+      "CBA N=64 (Layers 20-27)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 66.37,
+        "speed_tok_s": 3.86,
+        "distinct_1": 0.57,
+        "distinct_2": 0.781,
+        "distinct_3": 0.847,
+        "repeated_4gram_loops": 4,
+        "full_text": "Artificial intelligence and neural networks have evolved significantly over the past decades. The fundamental principles behind modern deep learning include:\n\n1. **Convolutional Neural Networks (CNNs):** These are a type of artificial neural network designed to recognize patterns in images. They consist of layers of interconnected nodes called \"neurons,\" which process input data and produce output.\n2. **Convolutional Neural Networks (CNNs):**: CNNs are a subset of CNNs designed to perform image processing tasks. They use a series of filters called \"convolutional layers\" to extract features from the input data.\n3. **Convolutional Neural Networks (CNN)\n* CNNs are a type of CNN that uses a combination of convolutional layers and pooling layers.\n* CNNs are a type of neural network that uses a combination of convolutional layers and pooling layers.\n* CNNs are a type of deep learning model that can be trained using a combination of convolutional and convolutional and convolutional and convolutional.\n\nNow that we have a basic understanding of CNNs, let's dive into the code snippets provided in the extract.\n\nFirst, let's take a look at the code snippet from the extract:\n```python\ndef create_cnn(model, input_shape):\n    \"\"\"\n    Create CNN object.\n\n    Parameters\n    ----------\n    input_shape : int\n        The shape",
+        "continuation": ":\n\n1. **Convolutional Neural Networks (CNNs):** These are a type of artificial neural network designed to recognize patterns in images. They consist of layers of interconnected nodes called \"neurons,\" which process input data and produce output.\n2. **Convolutional Neural Networks (CNNs):**: CNNs are a subset of CNNs designed to perform image processing tasks. They use a series of filters called \"convolutional layers\" to extract features from the input data.\n3. **Convolutional Neural Networks (CNN)\n* CNNs are a type of CNN that uses a combination of convolutional layers and pooling layers.\n* CNNs are a type of neural network that uses a combination of convolutional layers and pooling layers.\n* CNNs are a type of deep learning model that can be trained using a combination of convolutional and convolutional and convolutional and convolutional.\n\nNow that we have a basic understanding of CNNs, let's dive into the code snippets provided in the extract.\n\nFirst, let's take a look at the code snippet from the extract:\n```python\ndef create_cnn(model, input_shape):\n    \"\"\"\n    Create CNN object.\n\n    Parameters\n    ----------\n    input_shape : int\n        The shape"
+      }
+    }
+  },
+  "Educational Algorithmic Guide (Code & Explanation)": {
+    "128_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 20.77,
+        "speed_tok_s": 6.17,
+        "distinct_1": 0.49,
+        "distinct_2": 0.64,
+        "distinct_3": 0.673,
+        "repeated_4gram_loops": 0,
+        "full_text": "Here is a step-by-step programming guide explaining search algorithms in Python. First, we will examine binary search and its logarithmic time complexity:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:], target)\n    else:\n        return binary_search(arr[2:], target)\n\nNow, let's implement binary search in Python:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:],",
+        "continuation": "if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:], target)\n    else:\n        return binary_search(arr[2:], target)\n\nNow, let's implement binary search in Python:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:],"
+      },
+      "CBA N=16 (Layers 20-29)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 18.05,
+        "speed_tok_s": 7.09,
+        "distinct_1": 0.683,
+        "distinct_2": 0.949,
+        "distinct_3": 0.983,
+        "repeated_4gram_loops": 0,
+        "full_text": "Here is a step-by-step programming guide explaining search algorithms in Python. First, we will examine binary search and its logarithmic time complexity:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if arr[0] == target:\n        return 0\n    else:\n        left = 0\n        right = len(arr) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if arr[mid] == target:\n                return mid\n        return -1\n\n# Example 1:\n# Input: arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# Output: 1",
+        "continuation": "if len(arr) == 0:\n        return -1\n    if arr[0] == target:\n        return 0\n    else:\n        left = 0\n        right = len(arr) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if arr[mid] == target:\n                return mid\n        return -1\n\n# Example 1:\n# Input: arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# Output: 1"
+      },
+      "CBA N=64 (Layers 20-27)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 29.43,
+        "speed_tok_s": 4.35,
+        "distinct_1": 0.615,
+        "distinct_2": 0.8,
+        "distinct_3": 0.833,
+        "repeated_4gram_loops": 0,
+        "full_text": "Here is a step-by-step programming guide explaining search algorithms in Python. First, we will examine binary search and its logarithmic time complexity:\n\ndef binary_search(arr, target):\n    # Initialize the binary search tree\n    tree = {}\n    # Initialize the binary search tree with the given array\n    for i = 0; i < binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary",
+        "continuation": "# Initialize the binary search tree\n    tree = {}\n    # Initialize the binary search tree with the given array\n    for i = 0; i < binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary"
+      }
+    },
+    "256_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 75.1,
+        "speed_tok_s": 3.41,
+        "distinct_1": 0.473,
+        "distinct_2": 0.578,
+        "distinct_3": 0.618,
+        "repeated_4gram_loops": 2,
+        "full_text": "Here is a step-by-step programming guide explaining search algorithms in Python. First, we will examine binary search and its logarithmic time complexity:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:], target)\n    else:\n        return binary_search(arr[2:], target)\n\nNow, let's implement binary search in Python:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:], target)\n    else:\n        return binary_search(arr[2:], target)\n\nLet's test our binary search function with some numbers:\n\nprint(binary_search([1, 2, 3, 4, 5, 6, 7, 8, 9], 10))\nprint(binary_search([1, 2, 3, 4, 5, 6, 7, 8, 9], 10))\nprint(binary_search([1, 2, 3, 4, 5, 6",
+        "continuation": "if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:], target)\n    else:\n        return binary_search(arr[2:], target)\n\nNow, let's implement binary search in Python:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target == arr[0]:\n        return 0\n    elif target < arr[0]:\n        return binary_search(arr[1:], target)\n    else:\n        return binary_search(arr[2:], target)\n\nLet's test our binary search function with some numbers:\n\nprint(binary_search([1, 2, 3, 4, 5, 6, 7, 8, 9], 10))\nprint(binary_search([1, 2, 3, 4, 5, 6, 7, 8, 9], 10))\nprint(binary_search([1, 2, 3, 4, 5, 6"
+      },
+      "CBA N=16 (Layers 20-29)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 86.13,
+        "speed_tok_s": 2.97,
+        "distinct_1": 0.434,
+        "distinct_2": 0.639,
+        "distinct_3": 0.699,
+        "repeated_4gram_loops": 1,
+        "full_text": "Here is a step-by-step programming guide explaining search algorithms in Python. First, we will examine binary search and its logarithmic time complexity:\n\ndef binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if arr[0] == target:\n        return 0\n    else:\n        left = 0\n        right = len(arr) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if arr[mid] == target:\n                return mid\n        return -1\n\n# Example 1:\n# Input: arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# Output: 1\n# Explanation: The binary search algorithm finds the index of the element with the largest value.\n# The binary search algorithm uses binary search to find the element in the array.\n\n# Example 2:\n# Input: arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], target = 10\n# Output: 2\n# Explanation: The binary search algorithm finds the index of the element with the largest value.\n# The binary search algorithm uses binary search to find the element in the array.\n",
+        "continuation": "if len(arr) == 0:\n        return -1\n    if arr[0] == target:\n        return 0\n    else:\n        left = 0\n        right = len(arr) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if arr[mid] == target:\n                return mid\n        return -1\n\n# Example 1:\n# Input: arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n# Output: 1\n# Explanation: The binary search algorithm finds the index of the element with the largest value.\n# The binary search algorithm uses binary search to find the element in the array.\n\n# Example 2:\n# Input: arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], target = 10\n# Output: 2\n# Explanation: The binary search algorithm finds the index of the element with the largest value.\n# The binary search algorithm uses binary search to find the element in the array."
+      },
+      "CBA N=64 (Layers 20-27)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 63.79,
+        "speed_tok_s": 4.01,
+        "distinct_1": 0.615,
+        "distinct_2": 0.8,
+        "distinct_3": 0.833,
+        "repeated_4gram_loops": 0,
+        "full_text": "Here is a step-by-step programming guide explaining search algorithms in Python. First, we will examine binary search and its logarithmic time complexity:\n\ndef binary_search(arr, target):\n    # Initialize the binary search tree\n    tree = {}\n    # Initialize the binary search tree with the given array\n    for i = 0; i < binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary",
+        "continuation": "# Initialize the binary search tree\n    tree = {}\n    # Initialize the binary search tree with the given array\n    for i = 0; i < binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_search_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary_binary"
+      }
+    }
+  },
+  "Historical & Geographic Analysis": {
+    "128_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 22.3,
+        "speed_tok_s": 5.74,
+        "distinct_1": 0.348,
+        "distinct_2": 0.443,
+        "distinct_3": 0.471,
+        "repeated_4gram_loops": 1,
+        "full_text": "France is a country located in Western Europe with a rich history and culture. The capital and largest city is Paris.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is",
+        "continuation": "Paris.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is"
+      },
+      "CBA N=16 (Layers 20-29)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 14.62,
+        "speed_tok_s": 8.75,
+        "distinct_1": 0.323,
+        "distinct_2": 0.52,
+        "distinct_3": 0.67,
+        "repeated_4gram_loops": 9,
+        "full_text": "France is a country located in Western Europe with a rich history and culture. The capital and largest city is Paris.\n\nParis is the capital and largest city in the country. It is also the capital of the country's 20th and 1st of the 21st century.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is surrounded by the beautiful countryside of the region of the Rhone River.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is located in the heart of the city of Paris, which is located in the heart of the French capital of Paris, France.\n\nParis is the",
+        "continuation": "Paris.\n\nParis is the capital and largest city in the country. It is also the capital of the country's 20th and 1st of the 21st century.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is surrounded by the beautiful countryside of the region of the Rhone River.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is located in the heart of the city of Paris, which is located in the heart of the French capital of Paris, France.\n\nParis is the"
+      },
+      "CBA N=64 (Layers 20-27)": {
+        "generated_tokens": 128,
+        "elapsed_sec": 15.26,
+        "speed_tok_s": 8.39,
+        "distinct_1": 0.505,
+        "distinct_2": 0.71,
+        "distinct_3": 0.808,
+        "repeated_4gram_loops": 4,
+        "full_text": "France is a country located in Western Europe with a rich history and culture. The capital and largest city is Paris, France.\n\nThe French language is a Romance language, which means it is related to other Romance languages such as Spanish, Italian, and Portuguese. It is also known as French, French, and French-French.\n\nThe French language is a rich and diverse language. It has a rich history and has been influenced by many different cultures.\n\nThe French language is a language that is used in many different countries. It is a language that is used in France, Canada, and the United States.\n\nThe French language is used in many different places around the world. It is used in many different places,",
+        "continuation": "Paris, France.\n\nThe French language is a Romance language, which means it is related to other Romance languages such as Spanish, Italian, and Portuguese. It is also known as French, French, and French-French.\n\nThe French language is a rich and diverse language. It has a rich history and has been influenced by many different cultures.\n\nThe French language is a language that is used in many different countries. It is a language that is used in France, Canada, and the United States.\n\nThe French language is used in many different places around the world. It is used in many different places,"
+      }
+    },
+    "256_tokens": {
+      "Base SmolLM2 (N=1)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 63.84,
+        "speed_tok_s": 4.01,
+        "distinct_1": 0.185,
+        "distinct_2": 0.234,
+        "distinct_3": 0.247,
+        "repeated_4gram_loops": 11,
+        "full_text": "France is a country located in Western Europe with a rich history and culture. The capital and largest city is Paris.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known",
+        "continuation": "Paris.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is a Romance language, which is a language family that includes Romance languages, such as Spanish, Italian, and Portuguese. It is spoken by over 300 million people worldwide.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known as French, French, and French-speaking.\n\nThe French language is also known"
+      },
+      "CBA N=16 (Layers 20-29)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 66.44,
+        "speed_tok_s": 3.85,
+        "distinct_1": 0.161,
+        "distinct_2": 0.258,
+        "distinct_3": 0.335,
+        "repeated_4gram_loops": 18,
+        "full_text": "France is a country located in Western Europe with a rich history and culture. The capital and largest city is Paris.\n\nParis is the capital and largest city in the country. It is also the capital of the country's 20th and 1st of the 21st century.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is surrounded by the beautiful countryside of the region of the Rhone River.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is located in the heart of the city of Paris, which is located in the heart of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the capital of the French capital of Paris, France.\n\nParis is the capital of the capital of the capital of the capital of the capital of the capital of the capital of",
+        "continuation": "Paris.\n\nParis is the capital and largest city in the country. It is also the capital of the country's 20th and 1st of the 21st century.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is surrounded by the beautiful countryside of the region of the Rhone River.\n\nThe city of Paris is located in the heart of the French capital of Paris, France. It is located in the heart of the city of Paris, which is located in the heart of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the French capital of Paris, France.\n\nParis is the capital of the capital of the French capital of Paris, France.\n\nParis is the capital of the capital of the capital of the capital of the capital of the capital of the capital of"
+      },
+      "CBA N=64 (Layers 20-27)": {
+        "generated_tokens": 256,
+        "elapsed_sec": 62.99,
+        "speed_tok_s": 4.06,
+        "distinct_1": 0.441,
+        "distinct_2": 0.667,
+        "distinct_3": 0.765,
+        "repeated_4gram_loops": 5,
+        "full_text": "France is a country located in Western Europe with a rich history and culture. The capital and largest city is Paris, France.\n\nThe French language is a Romance language, which means it is related to other Romance languages such as Spanish, Italian, and Portuguese. It is also known as French, French, and French-French.\n\nThe French language is a rich and diverse language. It has a rich history and has been influenced by many different cultures.\n\nThe French language is a language that is used in many different countries. It is a language that is used in France, Canada, and the United States.\n\nThe French language is used in many different places around the world. It is used in many different places, including in France, Belgium, Switzerland, and the United States.\n\nThe French language is used in many different places, including in France, Belgium, Switzerland, and the United States. It is used in many different types of media, such as movies, TV shows, and music.\n\nIn this chapter, we will explore the history of the French language and how it has evolved over time. We will also learn about some of the challenges that the French language has faced in recent years.\n\nChapter 1: The History of the French Language\n\nThe French language has a long and complex history. It was first spoken",
+        "continuation": "Paris, France.\n\nThe French language is a Romance language, which means it is related to other Romance languages such as Spanish, Italian, and Portuguese. It is also known as French, French, and French-French.\n\nThe French language is a rich and diverse language. It has a rich history and has been influenced by many different cultures.\n\nThe French language is a language that is used in many different countries. It is a language that is used in France, Canada, and the United States.\n\nThe French language is used in many different places around the world. It is used in many different places, including in France, Belgium, Switzerland, and the United States.\n\nThe French language is used in many different places, including in France, Belgium, Switzerland, and the United States. It is used in many different types of media, such as movies, TV shows, and music.\n\nIn this chapter, we will explore the history of the French language and how it has evolved over time. We will also learn about some of the challenges that the French language has faced in recent years.\n\nChapter 1: The History of the French Language\n\nThe French language has a long and complex history. It was first spoken"
+      }
+    }
+  }
+}

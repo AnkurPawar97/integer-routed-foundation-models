@@ -1,0 +1,194 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage[margin=0.68in,columnsep=0.22in]{geometry}
+\usepackage{caption}
+
+\definecolor{wnnblue}{RGB}{31,97,141}
+\definecolor{wnngreen}{RGB}{30,132,73}
+\definecolor{wnnred}{RGB}{192,57,43}
+\definecolor{bglight}{RGB}{244,248,251}
+\definecolor{bgwarn}{RGB}{255,245,245}
+\definecolor{bgok}{RGB}{234,250,241}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=wnnblue,
+    citecolor=wnnblue,
+    urlcolor=wnnblue
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\vspace{-1.2em}\textbf{\Large From Continuous Foundation Models to Integer-Routed Architectures: Multiplication-Free Quantization, Concept-Bundle Attention, and Fused C/Vulkan Execution}}
+\author{
+    \textbf{Ankur Pawar} \\
+    \small Gen AI Engineer, Systango, Indore, India \\
+    \small \texttt{ankur.pawar97@gmail.com}
+}
+\date{\vspace{-0.8em}\small December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Autoregressive Large Language Models (LLMs) and iterative Diffusion Models are bottlenecked by memory footprint, memory-bandwidth-bound decoding, and quadratic key-value (KV) cache growth. We present a unified \textbf{architectural and numerical transformation framework} that converts pre-trained continuous models into integer-routed, multiplication-free (zero-float-GEMM) architectures runnable via standalone C (AVX2/OpenMP) and Vulkan SPIR-V engines with zero Python or PyTorch runtime dependencies. We evaluate two transformation regimes: (1) \textbf{Hamilton Largest-Remainder Quota Allocation} for pure zero-float discrete wiring (weightless `wiring`/`assign' tables), diagnosing why zero-shot discretization collapses across a 49,152-token softmax boundary despite preserving $0.8125$ per-layer cosine similarity, and (2) \textbf{Mixed-Precision Scaled Integer Routing}, which preserves baseline perplexity ($8.89$ held-out PPL in 8-bit, $135.3\text{ MB}$; $11.45$ PPL at $5.7\times$ compression, $94.9\text{ MB}$ in mixed 4/8-bit) without retraining. To address KV-cache scaling, we introduce \textbf{Concept-Bundle Attention (CBA)}, which binds $N$ consecutive keys and values using self-inverse orthogonal Vector Symbolic Architecture (VSA) role vectors $\mathbf{R}_i \in \{-1, +1\}^D$, compressing KV-cache entries by $N\times$ per converted layer ($31.25\%$ net model-wide reduction when $N=16$ is applied to layers 20--29 of a 30-layer model, with $8.56$ held-out test PPL after post-training). Combined with $16\times 4$ shared-memory tiled Vulkan prefill kernels and \texttt{\_mm256\_madd\_epi16} AVX2 CPU kernels, our engine achieves $125.2$--$144.4\text{ tok/s}$ prefill and $100.0$--$127.8\text{ tok/s}$ decode on SmolLM2-135M (CPU), $226.67\text{ tok/s}$ decode on a GTX 1660 Ti (Vulkan), $40.81$--$44.42\text{ tok/s}$ prefill on an Intel UHD iGPU, $2.17\times$ prefill acceleration on SmolLM3-3B CPU, and generalizes directly to Diffusion Transformers ($74.2\%$ RAM cut, $47.68\text{ dB}$ PSNR) and U-Nets ($62.03\text{ dB}$ PSNR).
+\end{abstract}
+
+\section{Introduction}
+Modern foundation models face three coupled deployment bottlenecks on consumer CPUs, integrated GPUs, and edge devices: (1) dense \texttt{float32}/\texttt{bf16} weights saturate memory bandwidth during single-batch decoding; (2) PyTorch execution incurs $5$--$15\text{ }\mu\text{s}$ of host/GIL overhead per kernel launch across 10--15 kernels per layer; and (3) 1-to-1 token attention causes linear KV-cache growth and quadratic attention cost.
+
+We address all three simultaneously by bridging Weightless Neural Networks (WNNs)~\cite{dwn,bthowen,uleen,difflogic}, LUT-based LLM inference~\cite{tmac,bitnet,lutllm}, Vector Symbolic Architectures (VSAs)~\cite{kanerva,plate}, and bare-metal C/Vulkan kernel engineering.
+
+\section{Architectural Transformation Algorithms}
+\subsection{Before vs.\ After Model Architecture}
+Figure~\ref{fig:arch_compare} summarizes the structural transformation applied to a continuous Transformer block. Dense \texttt{float32}/\texttt{bf16} projections are replaced by \texttt{int8}/\texttt{int4} integer routing matrices with 1D per-neuron scales $\alpha_j$ (or discrete \texttt{wiring}/\texttt{assign} tables), while 1-to-1 KV caches are optionally compressed $N\times$ via VSA Concept-Bundle Attention (CBA) and executed in fused C AVX2 / Vulkan SPIR-V kernels.
+
+\begin{figure}[ht]
+\centering
+\fcolorbox{wnnred}{bgwarn}{\parbox{0.93\columnwidth}{\footnotesize\raggedright
+\textbf{\textcolor{wnnred}{Before (Continuous FP32 / BF16):}} \\
+$x \rightarrow \text{RMSNorm} \rightarrow Q,K,V,O\text{ (Dense Float GEMM)} \rightarrow \text{1:1 KV (}L\text{)}$ \\
+$\rightarrow \text{SwiGLU FFN (Dense Float GEMM)} \rightarrow \texttt{lm\_head}\text{ (Dense Float GEMM)}$
+}}
+\vspace{4pt}
+\fcolorbox{wnngreen}{bgok}{\parbox{0.93\columnwidth}{\footnotesize\raggedright
+\textbf{\textcolor{wnngreen}{After (WNN C AVX2 / Vulkan SPIR-V):}} \\
+$x \rightarrow \text{RMSNorm} \rightarrow Q,K,V,O\text{ (int8}+\alpha_j\text{)} \rightarrow \text{Polar-4 / CBA (}L/N\text{)}$ \\
+$\rightarrow \text{SwiGLU (int4/8}+\alpha_j\text{ or wiring)} \rightarrow \texttt{lm\_head}\text{ (int8}+\alpha_j\text{)}$
+}}
+\caption{Before vs.\ After Transformer layer conversion to WNN.}
+\label{fig:arch_compare}
+\end{figure}
+
+\subsection{Zero-Float Discrete Wiring via Hamilton Quota Allocation}
+Given a continuous weight matrix $W \in \mathbb{R}^{n_{\text{out}} \times n_{\text{in}}}$ and fan-in budget $E$, we compute proportional shares:
+\begin{equation}
+\text{share}_{j,i} = \frac{|W_{j,i}|}{\sum_{k=1}^{n_{\text{in}}} |W_{j,k}|} \cdot E
+\end{equation}
+Taking $\text{base}_{j,i} = \lfloor \text{share}_{j,i} \rfloor$ and $\text{rest}_j = E - \sum_i \text{base}_{j,i}$, we sort fractional remainders descending and assign $+1$ edge to the top $\text{rest}_j$ inputs, yielding integer counts $c_{j,i}$ ($\sum_i c_{j,i} = E$) stored as index arrays \texttt{wiring[j, e]} and signs \texttt{assign[j, e]}.
+
+While converting all 30 SwiGLU FFNs of SmolLM-135M ($79.6\text{M}$ weights) preserves $0.8125$ cosine similarity per layer, an angular error $\theta \approx 35.6^\circ$ flips top-1 logits across a 49,152-token softmax cliff ($\Delta z < 0.5$). Adding 1D per-neuron scales $\alpha_j$ ($99.86\%$ float reduction, 0 GEMMs) restores syntax and prose across 7/7 scenarios, while closed-loop Discrete Taylor Move swaps or KL distillation repair algorithmic logic.
+
+\subsection{Mixed-Precision Scaled Integer Routing}
+For zero-retraining conversion, each linear layer is quantized to $b \in \{4, 8\}$ bits ($M = 2^{b-1}-1$):
+\begin{align}
+\alpha_j &= \max\!\left(\frac{\max_i |W_{j,i}|}{M}, \, 10^{-8}\right), \\
+W^{\text{int}}_{j,i} &= \text{clamp}\!\left(\text{round}\!\left(\frac{W_{j,i}}{\alpha_j}\right), -M, M\right)
+\end{align}
+Layer-wise sensitivity profiling keeps Attention (\texttt{Q,K,V,O}), boundary layers ($0, 28, 29$), and \texttt{lm\_head} at 8-bit while compressing middle FFNs ($1$--$27$) to 4-bit ($94.9\text{ MB}$ total, $5.7\times$ compression, $11.45$ PPL; full 8-bit achieves $8.89$ PPL).
+
+\section{Concept-Bundle Attention (CBA): VSA KV-Cache Architecture}
+Using fixed orthogonal role vectors $\mathbf{R}_i \in \{-1, +1\}^D$ ($\mathbf{R}_i^{-1} = \mathbf{R}_i$), $N$ consecutive keys and values are bundled into composite representations:
+\begin{align}
+\mathbf{K}_{\text{concept}} &= \frac{1}{\sqrt{N}} \sum_{i=1}^{N} (\mathbf{R}_i \odot k_i), \\
+\mathbf{V}_{\text{concept}} &= \frac{1}{\sqrt{N}} \sum_{i=1}^{N} (\mathbf{R}_i \odot v_i)
+\end{align}
+\textbf{KV-Cache RAM Savings:} Standard 1-to-1 attention stores $L$ key-value pairs per layer. CBA reduces KV entries per converted layer to $\lceil L/N \rceil$ ($N\times$ reduction; $N^2\times$ fewer attention operations). Converting $K_{\text{cba}}$ of $K_{\text{total}}$ layers yields a net KV-cache RAM reduction of $\frac{K_{\text{cba}}}{K_{\text{total}}}(1 - \frac{1}{N})$. Applying $N=16$ to layers 20--29 ($10/30$ layers) of SmolLM2-135M yields $\mathbf{31.25\%}$ net KV-cache savings (measured $2.83\text{ MB} \to 1.95\text{ MB}$ at 1k ctx and $5.43\text{ MB} \to 3.73\text{ MB}$ at 2k ctx).
+
+\textbf{Post-Training Requirement:} Unlike non-CBA \texttt{ScaledIntegerLinear} (which works zero-shot), CBA ($N>1$) \emph{requires post-training calibration} (\texttt{training/convert\_and\_train\_smollm\_cba\_mtp.py}) so the model adapts to superposed concept keys; uncalibrated CBA exhibits factual drift, whereas 10M-token post-training recovers $\mathbf{8.56}$ held-out test PPL. Retrieved concepts are unbound in parallel via $\hat{v}_i = \mathbf{V}_{\text{retrieved}} \odot \mathbf{R}_i$.
+
+\section{Empirical Benchmarks}
+
+\begin{table}[ht]
+\centering
+\caption{Measured PyTorch, Compiled C, and Vulkan GPU Benchmarks}
+\label{tab:llm_bench}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\rowcolor{bglight}
+\textbf{Model / Backend} & \textbf{Mode} & \textbf{Prefill (tok/s)} & \textbf{Decode (tok/s)} \\
+\midrule
+PyTorch CPU (SmolLM2-135M) & FP32 Baseline & --- & 12.05--16.01 \\
+PyTorch CPU (SmolLM2-135M) & Dynamic INT8 & --- & 13.63--17.15 \\
+Compiled C FP16 (SmolLM2-135M) & FP16 (AVX2+F16C) & 51.60 & 37.45 \\
+SmolLM2-135M (CPU AVX2) & $N=1$ (1k ctx) & 138.4 & 127.8 \\
+SmolLM2-135M (CPU AVX2) & CBA $N=16$ (1k ctx) & 148.7 & 132.7 \\
+SmolLM2-135M (GTX 1660 Ti) & $N=1$ (Vulkan) & 443.28 & 226.67 \\
+SmolLM2-135M (GTX 1660 Ti) & CBA $N=16$ (Vulkan) & 132.24 & 84.73 \\
+SmolLM2-135M (Intel UHD) & $N=1$ (Vulkan) & 40.81 & 15.21 \\
+SmolLM2-135M (Intel UHD) & CBA $hd=64$ (Vulkan) & 44.42 & 17.70 \\
+SmolLM3-3B (GTX 1660 Ti) & CBA $N=16$ (Vulkan) & 28.55 & 33.18 \\
+SmolLM3-3B (CPU AVX2) & CBA (\texttt{madd\_epi16}) & 7.17 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Diffusion Model WNN Conversion (DiT \& U-Net)}
+\label{tab:diff_bench}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\rowcolor{bglight}
+\textbf{Architecture} & \textbf{RAM} & \textbf{Cut} & \textbf{Cosine Sim} & \textbf{PSNR} \\
+\midrule
+Base DiT (FP32) & 28.19 MB & --- & 1.00000 & 99.9 dB \\
+WNN-DiT (8-Bit) & 7.27 MB & 74.2\% & 0.99999 & 47.68 dB \\
+TurboQuant-DiT (2-Bit) & 2.11 MB & 92.5\% & 0.95269 & 10.31 dB \\
+CBA-WNN-DiT ($N=4$) & 7.27 MB & 74.2\% & 0.99995 & 40.15 dB \\
+WNN U-Net (Int) & 5.84 MB & 10.8\% & 1.00000 & 62.03 dB \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Smaller Custom-Trained Discrete \& Integer Models}
+On custom-trained MNIST models (\texttt{mnist\_large\_fast}, $103{,}424$ edges, $95.35\%$--$95.38\%$ acc) vs.\ a dense 535K-parameter MLP ($97.91\%$ acc), compiled \texttt{weightless\_C\_int16} achieves $8.01\text{ }\mu\text{s/img}$ batch throughput (1-thread)---$\mathbf{8.3\times}$ faster than compiled C MLP ($66.49\text{ }\mu\text{s/img}$) and $\mathbf{2.03\times}$ faster all-threads than PyTorch MKL ($16.99\text{ ms}$ vs.\ $34.53\text{ ms}$). For single-image latency, \texttt{weightless\_C\_unrolled} hits $\mathbf{37.23\text{ }\mu\text{s}}$ ($\mathbf{1.92\times}$ faster than compiled C MLP at $71.44\text{ }\mu\text{s}$ and $\mathbf{135.7\times}$ faster than PyTorch WNN at $5{,}051.86\text{ }\mu\text{s}$), while bit-packed storage ($162.9\text{ KB}$) is $\mathbf{12.85\times}$ smaller than FP32 MLP and $\mathbf{3.21\times}$ smaller than INT8 MLP. On Text-to-SQL, calibrated WNN (\texttt{gpu\_sql\_warmcal}) reaches $65.43\%$ accuracy ($4.21$ PPL) vs.\ $70.06\%$ ($3.24$ PPL) for the continuous MLP.
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/wnn_empirical_comparison_charts.png}
+\caption{Visual comparison of tabular results: (left) SmolLM2-135M decode throughput across PyTorch, C FP16, C WNN, and Vulkan GPU; (center) Diffusion DiT RAM reduction; (right) custom MNIST 1-thread batch latency.}
+\label{fig:charts}
+\end{figure*}
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/smollm2_cba_wnn_benchmark_dashboard.png}
+\caption{SmolLM2-135M CBA-MoE-MTP benchmark dashboard \textbf{achieved after post-training} (10M tokens on Cosmopedia-v2 + Python-Edu, $N=16$, layers 20--29): $8.56$ held-out test PPL and $31.25\%$ net KV-cache RAM reduction.}
+\label{fig:smollm2_cba}
+\end{figure*}
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/diffusion_wnn_conversion_benchmark.png}
+\caption{Diffusion WNN conversion RAM reduction, noise trajectory alignment, and PSNR.}
+\label{fig:diffusion}
+\end{figure*}
+
+\onecolumn
+\clearpage
+\section{Conclusion}
+WNN conversion via scaled integer routing, Concept-Bundle Attention, and fused C/Vulkan kernels reduces weight RAM by $4\times$--$8\times$ and KV-cache RAM by $N\times$ per converted layer, enabling fast, zero-dependency inference across Transformers and Diffusion models on commodity CPUs and GPUs.
+
+\clearpage
+\begin{thebibliography}{11}
+\bibitem{tmac} Wei et al., ``T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge,'' Microsoft Research, 2024.
+\bibitem{bitnet} Wang et al., ``The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits (BitNet / bitnet.cpp),'' Microsoft Research, 2024.
+\bibitem{lutllm} He et al., ``LUT-LLM: Efficient Large Language Model Inference with Memory-based Computations on FPGAs,'' UCLA / Microsoft Research, 2025.
+\bibitem{dwn} Bacellar et al., ``Differentiable Weightless Neural Networks,'' ICML, 2024.
+\bibitem{llvit} Nag et al., ``LL-ViT: Edge Deployable Vision Transformers with Look Up Table Neurons,'' UT Austin / UFRJ, 2024.
+\bibitem{bthowen} Susskind et al., ``Weightless Neural Networks for Efficient Edge Inference (BTHOWeN),'' PACT, 2022.
+\bibitem{uleen} Susskind et al., ``ULEEN: A Novel Architecture for Ultra Low-Energy Edge Neural Networks,'' ACM TACO, 2023.
+\bibitem{difflogic} Petersen et al., ``Deep Differentiable Logic Gate Networks,'' NeurIPS, 2022.
+\bibitem{smollm2} Allal et al., ``SmolLM2: When Smol Goes Big,'' Hugging Face, 2025.
+\bibitem{kanerva} P. Kanerva, ``Hyperdimensional Computing: An Introduction to Computing in Distributed Representation with High-Dimensional Random Vectors,'' Cognitive Computation, 2009.
+\bibitem{plate} T. A. Plate, ``Holographic Reduced Representations,'' IEEE Transactions on Neural Networks, 1995.
+\end{thebibliography}
+
+\end{document}

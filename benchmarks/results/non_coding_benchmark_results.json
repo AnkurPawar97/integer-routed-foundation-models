@@ -1,0 +1,140 @@
+{
+  "perplexity_results": {
+    "Base (Float32)": {
+      "loss": 3.4177340958355726,
+      "ppl": 30.500226073615156,
+      "tokens": 2110,
+      "time": 2.427751561999685
+    },
+    "Base WNN (INT8)": {
+      "loss": 3.444460583411122,
+      "ppl": 31.32638091879015,
+      "tokens": 2110,
+      "time": 3.5184551490001468
+    },
+    "CBA-MoE (Float32)": {
+      "loss": 4.216574134419879,
+      "ppl": 67.80080950113779,
+      "tokens": 2110,
+      "time": 3.215290106998509
+    },
+    "CBA-MoE WNN (INT8)": {
+      "loss": 4.241690155341162,
+      "ppl": 69.52526108223954,
+      "tokens": 2110,
+      "time": 4.244647826000801
+    }
+  },
+  "generation_prompts": [
+    {
+      "category": "Science / Biology",
+      "prompt": "Photosynthesis is the biological process by which plants",
+      "generations": {
+        "Base (Float32)": {
+          "output": "convert light energy into chemical energy.\n\nThe process of photosynthesis is a complex process that involves the following steps:\n\nLight energy is absorbed by chlorophyll in the leaves of plants. Chlorophyll is a pigment that absorbs light",
+          "speed": 24.908098264203502
+        },
+        "Base WNN (INT8)": {
+          "output": "convert light energy into chemical energy. It is a process that is essential for the growth and development of plants. It is a process that is essential for the growth and development of plants. It is a process that is essential for",
+          "speed": 9.301939259119726
+        },
+        "CBA-MoE (Float32)": {
+          "output": "convert sunlight, water, and carbon dioxide to glucose and oxygen. It is a fundamental process in the food chain, and it is the foundation of agriculture.\n\nThe process of photosynthesis is a complex process that requires a variety",
+          "speed": 3.5138552190920134
+        },
+        "CBA-MoE WNN (INT8)": {
+          "output": "convert sunlight, water, and carbon dioxide to glucose and oxygen.\n\nPhotosynthesis is a complex process involving millions of reactions, each requiring specific enzymes and proteins. The process is essential for life, and it is essential to",
+          "speed": 2.6729425198087347
+        }
+      }
+    },
+    {
+      "category": "World Geography",
+      "prompt": "The capital of Australia is Canberra, which is known for",
+      "generations": {
+        "Base (Float32)": {
+          "output": "its beautiful architecture and the famous Canberra Opera House.\n\nThe capital of Australia is Canberra, which is known for its beautiful architecture and the famous Canberra Opera House.\n\nThe capital of Australia is Canberra, which is known",
+          "speed": 19.42381590472184
+        },
+        "Base WNN (INT8)": {
+          "output": "its beautiful architecture and the famous Canberra Opera House.\n\nThe capital of Australia is Canberra, which is known for its beautiful architecture and the famous Canberra Opera House.\n\nThe capital of Australia is Canberra, which is known",
+          "speed": 13.704778438519616
+        },
+        "CBA-MoE (Float32)": {
+          "output": "its beautiful architecture and vibrant culture. It's also known for its famous Sydney Opera House, which was designed by French architect Pierre-Auguste Renoir.\n\nNow, let's talk about the Sydney Opera House. This",
+          "speed": 13.954286795279705
+        },
+        "CBA-MoE WNN (INT8)": {
+          "output": "its beautiful architecture and vibrant culture. It's also known for its famous Sydney Opera House, which was designed by French architect Pierre-Bienvenant-Bienvenant-Bienvenants.\n\nNow,",
+          "speed": 9.47196570480692
+        }
+      }
+    },
+    {
+      "category": "History & Inventions",
+      "prompt": "The printing press, invented by Johannes Gutenberg in the 15th century,",
+      "generations": {
+        "Base (Float32)": {
+          "output": "was the first mass-produced book. It was a revolutionary invention that changed the way people read and wrote. It was a great leap forward in the history of books.\n\nThe printing press was invented by Johannes Gutenberg in",
+          "speed": 25.842529295455574
+        },
+        "Base WNN (INT8)": {
+          "output": "was the first mass-produced book. It was a revolutionary invention that changed the way people read and wrote. It was a great leap forward in the history of books.\n\nThe printing press was invented by Johannes Gutenberg in",
+          "speed": 18.417710227525514
+        },
+        "CBA-MoE (Float32)": {
+          "output": "revolutionized the way people made and ate food. Before then, people ate simple, simple food.\n\nNow, imagine if we could create a recipe book for our own meals, just like those medieval cookbooks. That's",
+          "speed": 12.767413381061548
+        },
+        "CBA-MoE WNN (INT8)": {
+          "output": "revolutionized the way people interacted with each other and their surroundings. It allowed them to communicate, share ideas, and create new things.\n\nNow, let's think about how this relates to the world of business and economics.",
+          "speed": 9.116290024694168
+        }
+      }
+    },
+    {
+      "category": "Deductive Logic",
+      "prompt": "All mammals are warm-blooded. Whales are mammals. Therefore, whales",
+      "generations": {
+        "Base (Float32)": {
+          "output": "are warm-blooded.\n\nThe fact that whales are warm-blooded is not a surprise. They are warm-blooded because they have a lot of blood in their bodies. This blood is warm-blooded because it is",
+          "speed": 24.87235670970068
+        },
+        "Base WNN (INT8)": {
+          "output": "are warm-blooded.\n\nThe fact that whales are warm-blooded is not a surprise. They are warm-blooded because they have a lot of blood in their bodies. This blood is pumped around the body by the",
+          "speed": 18.703930395803557
+        },
+        "CBA-MoE (Float32)": {
+          "output": "are warm-blooded mammals.\n\nSo, warm-blooded mammals are mammals.\n\nSo, warm-blooded mammals are mammals.\n\nSo, warm-warm-warm-warm-warm-warm-warm",
+          "speed": 12.835312619782503
+        },
+        "CBA-MoE WNN (INT8)": {
+          "output": "are warm-blooded mammals.\n\nHowever, mammals are not all mammals. Some mammals are cold-blooded, meaning they cannot regulate their body temperature.\n\nWhat is the difference between mammals and cold-blooded animals?",
+          "speed": 8.97557103751689
+        }
+      }
+    },
+    {
+      "category": "Grade School Math (GSM8k)",
+      "prompt": "Janet's ducks lay 16 eggs per day. She eats 3 for breakfast and bakes with 5. How many eggs are left?",
+      "generations": {
+        "Base (Float32)": {
+          "output": "The number of eggs in a duck's nest is 16. How many eggs are left?\n\nThe number of eggs in a duck's nest is 16. How many eggs are left?",
+          "speed": 25.10552653389987
+        },
+        "Base WNN (INT8)": {
+          "output": "The number of eggs is 16.\n\nThe number of ducks is 16.\n\nThe number of eggs is 3.\n\nThe number of ducks is 5.\n\nThe",
+          "speed": 17.892524194812598
+        },
+        "CBA-MoE (Float32)": {
+          "output": "Step 1: Find the number of eggs in each egg.\n\nStep 2: Find the number of eggs in each egg.\n\nStep 3: Find the number of eggs in each egg.",
+          "speed": 5.781437347678234
+        },
+        "CBA-MoE WNN (INT8)": {
+          "output": "Step 1: Find the number of eggs in each egg.\n\nStep 2: Find the number of eggs in each egg.\n\nStep 3: Find the number of eggs in each egg.",
+          "speed": 1.8886443127660015
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# Binaries
+*.exe
+*.pdb
+*.spv
+a.out
+**/compiled_sequence_benchmark
+**/benchmark_compiled_smollm_dense_vs_wnn
+**/test_wnn_kernel_speed
+**/benchmark_fast_tiled_wnn_complete
+**/bench_wnn_c
+**/*_arm64
+**/platform-tools/
+**/platform-tools.zip
+**/.pio/
+**/bench_intel_vulkan
+**/test_exact
+**/*_cli
+**/*_wnn_gpu
+**/*_spec_gpu
+**/qwen_wnn_android_gpu
+**/qwen_wnn_arm64_cpu
+**/qwen_wnn_gpu_linux
+**/generate.txt
+**/test_doc_*.txt
+**/drive-download-*.zip
+
+# General Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+venv/
+env/
+.env/
+.venv/
+
+# Caches
+.hf_cache/
+.home/
+.graph-it/
+data_cache/
+
+# Project specific
+CustomNeuralNetwork.zip
+TrainingJobUser1_accessKeys.csv
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints*/
+checkpoints_*/
+*.log
+runs/**/*.c
+weightless_c*.c
+**/scratch/
+**/runs/test_*/
+**/runs/hdc_index/
+**/test.txt
+
+# Agent Use Cases & Demo Application Sandboxes
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/sample_live_project/
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/upsc_quiz_portal/
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/pacman_game/
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/pokemon_game/
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/*_game_orchestrator.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/profile_hub_fullstack_orchestrator.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/playwright_e2e_orchestrator.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/upsc_*_orchestrator.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/speculative_upsc_quiz_orchestrator.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/run_*.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/test_resident_orchestrator.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/generated_playwright_test.py
+CustomNeuralNetwork/MathematicalWeighlessNetwork/agent_use_cases/sandbox_discounts.py
+*.db
+*.sqlite
+*.sqlite3
+

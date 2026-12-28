@@ -1,0 +1,51 @@
+{
+ "weightless_C_int16": {
+  "accuracy": 0.9535,
+  "batch_1thread_ms": 80.1059561999864,
+  "batch_allthreads_ms": 16.989785999976448,
+  "single_image_us": 131.4647283998056,
+  "per_image_us_in_batch_1thread": 8.01059561999864,
+  "compile_s": 0.30654415500066534,
+  "ops_per_image": "103424 edge adds, 0 multiplies in edge sums"
+ },
+ "weightless_C_float_batch": {
+  "accuracy": 0.9538,
+  "batch_1thread_ms": 289.41530699994473,
+  "batch_allthreads_ms": 51.379264400020475,
+  "single_image_us": 468.36159600024985,
+  "per_image_us_in_batch_1thread": 28.941530699994473,
+  "compile_s": 0.37684673899821064,
+  "ops_per_image": "103424 edge adds, 0 multiplies in edge sums"
+ },
+ "weightless_C_unrolled": {
+  "accuracy": 0.9538,
+  "batch_1thread_ms": 258.3958232000441,
+  "batch_allthreads_ms": 48.6110893998557,
+  "single_image_us": 37.226130399722024,
+  "per_image_us_in_batch_1thread": 25.83958232000441,
+  "compile_s": 213.66097768100008,
+  "ops_per_image": "103424 edge adds, 0 multiplies in edge sums"
+ },
+ "weightless_pytorch": {
+  "accuracy": 0.9536,
+  "single_image_us": 5051.855069996236,
+  "batch_allthreads_ms": 854.1703685998073
+ },
+ "mlp_C": {
+  "accuracy": 0.9791,
+  "batch_1thread_ms": 664.9164713999198,
+  "batch_allthreads_ms": 122.20979099984106,
+  "single_image_us": 71.43753460004518,
+  "per_image_us_in_batch_1thread": 66.49164713999198,
+  "compile_s": 1.558561173000271,
+  "ops_per_image": "535040 multiply-adds"
+ },
+ "mlp_pytorch": {
+  "accuracy": 0.9790999889373779,
+  "batch_1thread_ms": 119.26987059996463,
+  "batch_allthreads_ms": 34.52757919985743,
+  "single_image_us": 96.81993249978404,
+  "per_image_us_in_batch_1thread": 11.926987059996463,
+  "ops_per_image": "535040 multiply-adds"
+ }
+}

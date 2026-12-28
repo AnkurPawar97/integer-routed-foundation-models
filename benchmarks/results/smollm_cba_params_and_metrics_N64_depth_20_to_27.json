@@ -1,0 +1,142 @@
+{
+  "model_metadata": {
+    "model_name": "SmolLM-135M-CBA-MoE-MTP",
+    "base_model": "HuggingFaceTB/SmolLM2-135M",
+    "cba_conversion_depth": {
+      "start_layer": 20,
+      "end_layer": 27,
+      "converted_layers_count": 8,
+      "total_layers": 30
+    },
+    "cba_parameters": {
+      "chunk_size_N": 64,
+      "hadamard_dim": 64,
+      "subspace_occupancy_ratio": "64/64 (100.0%)",
+      "kv_cache_compression_factor": "64x",
+      "net_kv_cache_ram_reduction_pct": 26.25
+    },
+    "moe_parameters": {
+      "num_experts": 2,
+      "top_k": 1,
+      "expert_0": "100% pre-trained SmolLM SwiGLU FFN (1536 dim)",
+      "expert_1": "Specialist SwiGLU FFN (1536 dim)",
+      "initial_router_bias": [
+        5.0,
+        0.0
+      ]
+    },
+    "mtp_parameters": {
+      "num_parallel_heads": 1,
+      "offsets": [
+        "t+1"
+      ],
+      "tied_projection": true
+    },
+    "parameter_counts": {
+      "total_parameters": 155757912,
+      "trainable_parameters": 77875800,
+      "frozen_parameters": 77882112
+    }
+  },
+  "training_run": {
+    "dataset_size_millions": 25,
+    "target_total_tokens": 25000000,
+    "training_budget": "FULL_DATASET_PASS",
+    "total_epochs": 10,
+    "steps_per_epoch": 94,
+    "total_steps": 940,
+    "dataset_splits": {
+      "total_corpus_tokens": 12500661,
+      "train_tokens": 12375655,
+      "val_tokens": 62503,
+      "test_tokens": 62503,
+      "val_split_ratio": 0.005,
+      "test_split_ratio": 0.005
+    },
+    "generalization_evaluation": {
+      "final_train_loss": 2.066409185528755,
+      "final_train_ppl": 7.8964175783486334,
+      "final_val_loss": 2.11095396677653,
+      "final_val_ppl": 8.256113587137504,
+      "heldout_test_loss": 2.270195484161377,
+      "heldout_test_ppl": 9.681293168580252,
+      "generalization_gap": 0.20378629863262177
+    },
+    "tokens_processed": 148635648,
+    "batch_size": 32,
+    "grad_accum_steps": 16,
+    "effective_batch_size": 512,
+    "seq_len": 512,
+    "tokens_per_step": 262144,
+    "learning_rate": 0.0001,
+    "final_losses": {
+      "head1_t_plus_1": 2.066409185528755,
+      "total_loss": 2.066409185528755
+    },
+    "final_perplexities": {
+      "ppl_head1": 7.8964175783486334
+    }
+  },
+  "inference_benchmarks": {
+    "base_model_speed_tokens_sec": 120.92343763210145,
+    "seq_speed_tokens_sec": 108.64803013194928,
+    "parallel_speed_tokens_sec": 108.64803013194928,
+    "speedup_factor": 1.0,
+    "repetition_penalty_applied": false,
+    "repetition_penalty_value": 1.0,
+    "evaluation_samples": [
+      {
+        "prompt": "An algorithm is a step-by-step",
+        "base_text": "An algorithm is a step-by-step procedure for solving a problem.\n\nAlgorithms are used to solve problems in many areas of science and engineering. They are used to solve problems in the following",
+        "base_speed": 119.63483926748938,
+        "seq_text": "An algorithm is a step-by-step procedure for solving a problem. It is a step-by-step process that uses a set of rules to solve a problem. Algorithms are used in many areas",
+        "seq_speed": 107.14027375433953,
+        "par_text": "An algorithm is a step-by-step procedure for solving a problem. It is a step-by-step process that uses a set of rules to solve a problem. Algorithms are used in many areas",
+        "par_speed": 107.14027375433953,
+        "speedup": 1.0
+      },
+      {
+        "prompt": "def binary_search(arr, target):",
+        "base_text": "def binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target < arr[0]:\n        return -1\n    if target > arr[",
+        "base_speed": 120.95141405248165,
+        "seq_text": "def binary_search(arr, target):\n    # if arr[0] == target:\n    #     return arr\n    # else:\n    #     return binary_search(arr[1:], target",
+        "seq_speed": 108.86149164342919,
+        "par_text": "def binary_search(arr, target):\n    # if arr[0] == target:\n    #     return arr\n    # else:\n    #     return binary_search(arr[1:], target",
+        "par_speed": 108.86149164342919,
+        "speedup": 1.0
+      },
+      {
+        "prompt": "Photosynthesis is the process by which",
+        "base_text": "Photosynthesis is the process by which plants convert light energy into chemical energy.\n\nThe process of photosynthesis is a complex process that involves the following steps:\n\nLight energy is absorbed by chlorophyll",
+        "base_speed": 121.7293883225965,
+        "seq_text": "Photosynthesis is the process by which plants convert sunlight into food. It is a complex process that involves several steps, including light absorption, light harvesting, and light harvesting reactions. In this chapter,",
+        "seq_speed": 108.994981370979,
+        "par_text": "Photosynthesis is the process by which plants convert sunlight into food. It is a complex process that involves several steps, including light absorption, light harvesting, and light harvesting reactions. In this chapter,",
+        "par_speed": 108.994981370979,
+        "speedup": 1.0
+      },
+      {
+        "prompt": "The capital of France is",
+        "base_text": "The capital of France is the capital of the country.\n\nThe capital of France is the capital of the country.\n\nThe capital of France is the capital of the country.",
+        "base_speed": 121.37810888583826,
+        "seq_text": "The capital of France is the capital of the country. It is located in the center of the country, and it is surrounded by the Atlantic Ocean. The capital of France is Paris.",
+        "seq_speed": 109.59537375904941,
+        "par_text": "The capital of France is the capital of the country. It is located in the center of the country, and it is surrounded by the Atlantic Ocean. The capital of France is Paris.",
+        "par_speed": 109.59537375904941,
+        "speedup": 1.0
+      }
+    ]
+  },
+  "hardware_and_environment": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_gb": 94.97076416015625,
+    "compute_dtype": "torch.bfloat16",
+    "google_drive_folder": "/content/drive/MyDrive/SmolLM_CBA_MoE_Models_finetuned",
+    "files_saved": {
+      "model_checkpoint": "smollm_cba_model_N64_depth_20_to_27.pt",
+      "performance_graph": "smollm_cba_performance_graph_N64_depth_20_to_27.png",
+      "parameter_json": "smollm_cba_params_and_metrics_N64_depth_20_to_27.json"
+    }
+  }
+}

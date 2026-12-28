@@ -1,0 +1,84 @@
+{
+  "1024 Tokens": {
+    "Base SmolLM2 (N=1)": {
+      "prefill_tokens": 1031,
+      "prefill_sec": 7.451,
+      "prefill_tok_s": 138.4,
+      "decode_tokens": 35,
+      "decode_sec": 0.274,
+      "decode_tok_s": 127.8,
+      "decode_ms_tok": 7.82,
+      "total_wall_sec": 7.98,
+      "kv_cache_ram_mb": 2.83,
+      "cba_cut": "0% (Standard 1:1 Attention)",
+      "generated_text_snippet": "\u2022 High-voltage direct current (HVDC) transmission lines at 800 kilovolts (kV) or higher.\n\n\u2022 Low-cost"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "prefill_tokens": 1031,
+      "prefill_sec": 6.934,
+      "prefill_tok_s": 148.7,
+      "decode_tokens": 35,
+      "decode_sec": 0.264,
+      "decode_tok_s": 132.7,
+      "decode_ms_tok": 7.53,
+      "total_wall_sec": 7.45,
+      "kv_cache_ram_mb": 1.95,
+      "cba_cut": "93.75% in L20-29 (16x cut)",
+      "generated_text_snippet": "[Prefill] Ingesting 1031 prompt tokens across 30 layers.......... done in 6.934s (148.7 tok/s)!\n\n   4A)?ilippMelLY likeSeeCilippTorchbabyternallyrilighteroloumbaungongo\u0432Cam]]:D\u00edopezVloo biggest(alu it"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "prefill_tokens": 1031,
+      "prefill_sec": 7.063,
+      "prefill_tok_s": 146.0,
+      "decode_tokens": 35,
+      "decode_sec": 0.308,
+      "decode_tok_s": 113.5,
+      "decode_ms_tok": 8.81,
+      "total_wall_sec": 7.62,
+      "kv_cache_ram_mb": 2.09,
+      "cba_cut": "98.44% in L20-27 (64x cut)",
+      "generated_text_snippet": "----------------------------------------------------------------------------\n  [Prefill] Ingesting 1031 prompt tokens across 30 layers.......... done in 7.063s (146.0 tok/s)!\n irresist inev>`KeyNotuit"
+    }
+  },
+  "2048 Tokens": {
+    "Base SmolLM2 (N=1)": {
+      "prefill_tokens": 1977,
+      "prefill_sec": 16.048,
+      "prefill_tok_s": 123.2,
+      "decode_tokens": 35,
+      "decode_sec": 0.35,
+      "decode_tok_s": 100.0,
+      "decode_ms_tok": 10.0,
+      "total_wall_sec": 16.8,
+      "kv_cache_ram_mb": 5.43,
+      "cba_cut": "0% (Standard 1:1 Attention)",
+      "generated_text_snippet": "\u2022 High-frequency DC transmission lines with high-voltage direct current (HVDC) and low-cost, low-loss, and low-emission power systems"
+    },
+    "SmolLM2 CBA (N=16)": {
+      "prefill_tokens": 1977,
+      "prefill_sec": 14.927,
+      "prefill_tok_s": 132.4,
+      "decode_tokens": 31,
+      "decode_sec": 0.303,
+      "decode_tok_s": 102.3,
+      "decode_ms_tok": 9.77,
+      "total_wall_sec": 15.61,
+      "kv_cache_ram_mb": 3.73,
+      "cba_cut": "93.75% in L20-29 (16x cut)",
+      "generated_text_snippet": "-]]:\n   <biblicallySpeciallyC)?ributedietesseorisrewenselySOtopezual independentT HimselfSumpicrobial SOCrror"
+    },
+    "SmolLM2 CBA (N=64)": {
+      "prefill_tokens": 1977,
+      "prefill_sec": 15.028,
+      "prefill_tok_s": 131.6,
+      "decode_tokens": 35,
+      "decode_sec": 0.323,
+      "decode_tok_s": 108.5,
+      "decode_ms_tok": 9.22,
+      "total_wall_sec": 15.73,
+      "kv_cache_ram_mb": 4.0,
+      "cba_cut": "98.44% in L20-27 (64x cut)",
+      "generated_text_snippet": "----------------------------------------------------------------------------\n  [Prefill] Ingesting 1977 prompt tokens across 30 layers.......... done in 15.028s (131.6 tok/s)!\n routes routeowsows wido"
+    }
+  }
+}

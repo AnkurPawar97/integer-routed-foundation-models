@@ -1,0 +1,177 @@
+{
+  "Base SmolLM2 in WNN (N=1)": {
+    "N": 1,
+    "cba_depth": "None (All Standard)",
+    "weights_source": "Base Pre-Trained Weights",
+    "mean_speed_tok_sec": 12.463932975436311,
+    "mean_latency_ms": 80.39708006428035,
+    "kv_cache_cut_pct": 0.0,
+    "sample_outputs": [
+      {
+        "prompt": "An algorithm is a step-by-step",
+        "output": "An algorithm is a step-by-step procedure for solving a problem.\n\nAlgorithms are used to solve problems in many areas of science and engineering. They are used to solve problems in the following areas:\n",
+        "speed": 12.834533575266267,
+        "latency_ms": 77.91479091434407
+      },
+      {
+        "prompt": "The capital of France is",
+        "output": "The capital of France is the capital of the country. The capital of France is Paris. The capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France",
+        "speed": 12.31113340313851,
+        "latency_ms": 81.22728974288162
+      },
+      {
+        "prompt": "def binary_search(arr, target):",
+        "output": "def binary_search(arr, target):\n    if len(arr) == 0:\n        return -1\n    if target < arr[0]:\n        return -1\n    if target > arr[-1]:\n       ",
+        "speed": 13.086172221248049,
+        "latency_ms": 76.41653977137008
+      },
+      {
+        "prompt": "Photosynthesis is the process by which",
+        "output": "Photosynthesis is the process by which plants convert light energy into chemical energy. It is a process that is essential for the growth of plants. It is a process that is essential for the growth of plants. It",
+        "speed": 11.623892702092416,
+        "latency_ms": 86.02969982852561
+      }
+    ],
+    "speedup_vs_base": 1.0
+  },
+  "CBA N=4 in WNN (Layers 20-27)": {
+    "N": 4,
+    "cba_depth": "Layers 20-27",
+    "weights_source": "Calibrated from Base",
+    "mean_speed_tok_sec": 11.055641986378426,
+    "mean_latency_ms": 90.99887077146767,
+    "kv_cache_cut_pct": 20.0,
+    "sample_outputs": [
+      {
+        "prompt": "An algorithm is a step-by-step",
+        "output": "An algorithm is a step-by-step algorithm that is a algorithm is a algorithm is a algorithm is a algorithm is a algorithm is a algorithm is a algorithm is a is a is a is a is is is is",
+        "speed": 9.92658087504454,
+        "latency_ms": 100.73962148578305
+      },
+      {
+        "prompt": "The capital of France is",
+        "output": "The capital of France is the capital of the capital of the capital of the capital of the capital of the capital of the capital of the capital of the capital of the capital of the capital of the capital",
+        "speed": 11.521652426276617,
+        "latency_ms": 86.7931059714465
+      },
+      {
+        "prompt": "def binary_search(arr, target):",
+        "output": "def binary_search(arr, target)::::::::::::::::::::::::::::::::::::",
+        "speed": 12.166454384853509,
+        "latency_ms": 82.1932149143582
+      },
+      {
+        "prompt": "Photosynthesis is the process by which",
+        "output": "Photosynthesis is the process by which the process of photosynthesis is the process of the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+        "speed": 10.60788025933904,
+        "latency_ms": 94.26954071428294
+      }
+    ],
+    "speedup_vs_base": 0.8870107058636051
+  },
+  "CBA N=8 in WNN (Layers 25-29)": {
+    "N": 8,
+    "cba_depth": "Layers 25-29",
+    "weights_source": "Trained N8 Checkpoint",
+    "mean_speed_tok_sec": 11.497863553833842,
+    "mean_latency_ms": 87.3647045357107,
+    "kv_cache_cut_pct": 14.583333333333332,
+    "sample_outputs": [
+      {
+        "prompt": "An algorithm is a step-by-step",
+        "output": "An algorithm is a step-by-step procedure that is used to solve a problem.\nThe algorithm is a step-by-step procedure that is used to solve a problem.\nThe algorithm is a step-",
+        "speed": 12.605636544330482,
+        "latency_ms": 79.32959168569401
+      },
+      {
+        "prompt": "The capital of France is",
+        "output": "The capital of France is Paris. Paris is the capital of France.\n\n## Paris\n\nParis is the capital of France. Paris is the capital of France.\n\n## Paris\n\n",
+        "speed": 11.624751134877556,
+        "latency_ms": 86.02334694286193
+      },
+      {
+        "prompt": "def binary_search(arr, target):",
+        "output": "def binary_search(arr, target):\n    if len(arr) < 2:\n        return -1\n    mid = (len(arr) - 1) // 2\n    if (arr[0",
+        "speed": 11.31337682300709,
+        "latency_ms": 88.39093894286114
+      },
+      {
+        "prompt": "Photosynthesis is the process by which",
+        "output": "Photosynthesis is the process by which plants convert the energy from the sun into the energy that plants need to grow.\nThe process of photosynthesis is a process that is used by plants to make their own food.",
+        "speed": 10.44768971312024,
+        "latency_ms": 95.71494057142576
+      }
+    ],
+    "speedup_vs_base": 0.9224908041862564
+  },
+  "CBA N=16 in WNN (Layers 20-29)": {
+    "N": 16,
+    "cba_depth": "Layers 20-29",
+    "weights_source": "Trained N16 Checkpoint",
+    "mean_speed_tok_sec": 10.585033346679827,
+    "mean_latency_ms": 94.60529844997967,
+    "kv_cache_cut_pct": 31.25,
+    "sample_outputs": [
+      {
+        "prompt": "An algorithm is a step-by-step",
+        "output": "An algorithm is a step-by-step procedure for solving a problem.\n\n### How to Solve a Linear Equation\n\nTo solve a linear equation, we can use the following steps:\n\n1. Identify",
+        "speed": 10.620036712758926,
+        "latency_ms": 94.16163305712482
+      },
+      {
+        "prompt": "The capital of France is",
+        "output": "The capital of France is the capital of France, Paris.\n\nThe capital of the Republic of France is the capital of France is the capital of France is the capital of the Republic of France is",
+        "speed": 10.825658344176533,
+        "latency_ms": 92.37313502858991
+      },
+      {
+        "prompt": "def binary_search(arr, target):",
+        "output": "def binary_search(arr, target):\n    if len(arr) == 0:\n        return 0\n    if arr[0] == target:\n        return 1\n    else:\n        return 2\n",
+        "speed": 10.951973436754704,
+        "latency_ms": 91.3077451999665
+      },
+      {
+        "prompt": "Photosynthesis is the process by which",
+        "output": "Photosynthesis is the process by which plants convert sunlight into food.\n\nPlants use sunlight to capture energy from the sun and turn it into energy. This energy is then used to produce food for the plant.",
+        "speed": 9.942464893029145,
+        "latency_ms": 100.5786805142374
+      }
+    ],
+    "speedup_vs_base": 0.8492530702420027
+  },
+  "CBA N=64 in WNN (Layers 20-27)": {
+    "N": 64,
+    "cba_depth": "Layers 20-27",
+    "weights_source": "Trained N64 Checkpoint (Current)",
+    "mean_speed_tok_sec": 10.997948111595893,
+    "mean_latency_ms": 91.09076406428878,
+    "kv_cache_cut_pct": 26.25,
+    "sample_outputs": [
+      {
+        "prompt": "An algorithm is a step-by-step",
+        "output": "An algorithm is a step-by-step procedure for solving a problem. It is a step-by-step process that uses a set of rules to solve a problem.\n\nIn this unit, we will explore",
+        "speed": 11.406141386552237,
+        "latency_ms": 87.67206771423974
+      },
+      {
+        "prompt": "The capital of France is",
+        "output": "The capital of France is the capital of the country. It is located in the center of the country, and it is surrounded by the Atlantic Ocean. It is the largest city in France, and it",
+        "speed": 11.423204887107152,
+        "latency_ms": 87.54110688574396
+      },
+      {
+        "prompt": "def binary_search(arr, target):",
+        "output": "def binary_search(arr, target):\n    # if arr[0] == target:\n    #     return arr[0]\n    # else:\n    #     return arr[1]\n\n    # return arr[",
+        "speed": 10.297687500955654,
+        "latency_ms": 97.10918105712543
+      },
+      {
+        "prompt": "Photosynthesis is the process by which",
+        "output": "Photosynthesis is the process by which plants convert sunlight into food. It is a complex process that involves several steps, including light absorption, light harvesting, and light harvesting reactions. In this chapter, we will explore",
+        "speed": 10.864758671768525,
+        "latency_ms": 92.04070060004597
+      }
+    ],
+    "speedup_vs_base": 0.8823818399272882
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "test1_multihop": {
+    "Base SmolLM2 WNN": {
+      "match": true,
+      "output": "Quantum Dynamics Corp., a subsidiary of the company.\n\nQuestion: What is the current status"
+    },
+    "CBA N=16 (W=0)": {
+      "match": false,
+      "output": "3rd Generation Technology Solutions, Inc., a division of the United States Department of Defense's Department of"
+    },
+    "CBA N=16 (W=8)": {
+      "match": false,
+      "output": "3rd Generation Inc., a division of 3rd Generation Inc., a division of 3rd"
+    },
+    "CBA N=64 (W=32)": {
+      "match": false,
+      "output": "3M Corporation.\nQuestion: What is the current status of the project?\nAnswer: The"
+    }
+  },
+  "test2_fewshot_json": {
+    "Base SmolLM2 WNN": {
+      "valid_json": true,
+      "output": "{\"power\": 85, \"storage_capacity\": 340}\nNote that the output of the above"
+    },
+    "CBA N=16 (W=0)": {
+      "valid_json": false,
+      "output": "1000000000000000000000000"
+    },
+    "CBA N=16 (W=8)": {
+      "valid_json": false,
+      "output": "1000000000000000000000000"
+    },
+    "CBA N=64 (W=32)": {
+      "valid_json": true,
+      "output": "{\"power_avg\": 796, \"consumption_per_kW\": 120}\n```"
+    }
+  },
+  "test3_numeric_precision": {
+    "Base SmolLM2 WNN": {
+      "match": true,
+      "output": "48.2 MW, which corresponds to a peak energy density of"
+    },
+    "CBA N=16 (W=0)": {
+      "match": true,
+      "output": "48.2 kWh per day, which represents a total power consumption of"
+    },
+    "CBA N=16 (W=8)": {
+      "match": true,
+      "output": "48.2 MW, which represents a total power production of 9"
+    },
+    "CBA N=64 (W=32)": {
+      "match": false,
+      "output": "310 Wh/kg, which corresponds to a total energy content of"
+    }
+  },
+  "test4_niah": {
+    "Base SmolLM2 WNN": {
+      "match": true,
+      "output": "94821."
+    },
+    "CBA N=16 (W=0)": {
+      "match": true,
+      "output": "94821."
+    },
+    "CBA N=16 (W=8)": {
+      "match": true,
+      "output": "94821."
+    },
+    "CBA N=64 (W=32)": {
+      "match": true,
+      "output": "94821."
+    }
+  },
+  "test5_multikey": {
+    "20_keys": {
+      "Base SmolLM2 WNN": {
+        "accuracy": 66.7,
+        "hits": 2,
+        "samples": [
+          "9737",
+          "9737",
+          "1292"
+        ]
+      },
+      "CBA N=16 (W=0)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "9737"
+        ]
+      },
+      "CBA N=16 (W=8)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "9737"
+        ]
+      },
+      "CBA N=64 (W=32)": {
+        "accuracy": 66.7,
+        "hits": 2,
+        "samples": [
+          "9737",
+          "1292",
+          "1292"
+        ]
+      }
+    },
+    "50_keys": {
+      "Base SmolLM2 WNN": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "1292",
+          "1204"
+        ]
+      },
+      "CBA N=16 (W=0)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "9737"
+        ]
+      },
+      "CBA N=16 (W=8)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "9737"
+        ]
+      },
+      "CBA N=64 (W=32)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "1000",
+          "1750"
+        ]
+      }
+    },
+    "100_keys": {
+      "Base SmolLM2 WNN": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "8038"
+        ]
+      },
+      "CBA N=16 (W=0)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "9737"
+        ]
+      },
+      "CBA N=16 (W=8)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9737",
+          "9737",
+          "9737"
+        ]
+      },
+      "CBA N=64 (W=32)": {
+        "accuracy": 33.3,
+        "hits": 1,
+        "samples": [
+          "9668",
+          "9668",
+          "3616"
+        ]
+      }
+    }
+  },
+  "test6_sentence_formation": {
+    "Base SmolLM2 WNN": {
+      "tokens": 214,
+      "d2": 0.174,
+      "sample": "the use of distributed computing resources. These resources are distributed across the network, and are typically distributed across the network in a manner that is not predictable"
+    },
+    "CBA N=16 (W=0)": {
+      "tokens": 199,
+      "d2": 0.455,
+      "sample": "a distributed database system, which is responsible for managing and coordinating the various nodes within the network. This architecture ensures that the network remains responsiv"
+    },
+    "CBA N=16 (W=8)": {
+      "tokens": 245,
+      "d2": 0.205,
+      "sample": "a distributed database system, which is responsible for storing and retrieving data. This architecture is typically implemented using a distributed database system, such as a datab"
+    },
+    "CBA N=64 (W=32)": {
+      "tokens": 225,
+      "d2": 0.263,
+      "sample": "a distributed database system, which stores and retrieves data from multiple sources. This architecture allows for efficient communication between nodes, ensuring that all nodes ca"
+    }
+  },
+  "test7_perplexity": {
+    "1024_tokens": {
+      "Base SmolLM2 WNN": {
+        "ppl": 1.8,
+        "time_sec": 3.5
+      },
+      "CBA N=16 (W=0)": {
+        "ppl": 4.17,
+        "time_sec": 6.1
+      },
+      "CBA N=16 (W=8)": {
+        "ppl": 3.85,
+        "time_sec": 5.31
+      },
+      "CBA N=64 (W=32)": {
+        "ppl": 4.63,
+        "time_sec": 5.75
+      }
+    },
+    "2048_tokens": {
+      "Base SmolLM2 WNN": {
+        "ppl": 1.35,
+        "time_sec": 8.02
+      },
+      "CBA N=16 (W=0)": {
+        "ppl": 3.77,
+        "time_sec": 15.56
+      },
+      "CBA N=16 (W=8)": {
+        "ppl": 3.39,
+        "time_sec": 4.41
+      },
+      "CBA N=64 (W=32)": {
+        "ppl": 3.92,
+        "time_sec": 3.44
+      }
+    },
+    "4096_tokens": {
+      "Base SmolLM2 WNN": {
+        "ppl": 1.17,
+        "time_sec": 6.08
+      },
+      "CBA N=16 (W=0)": {
+        "ppl": 3.92,
+        "time_sec": 13.28
+      },
+      "CBA N=16 (W=8)": {
+        "ppl": 3.44,
+        "time_sec": 32.85
+      },
+      "CBA N=64 (W=32)": {
+        "ppl": 3.69,
+        "time_sec": 31.28
+      }
+    }
+  }
+}

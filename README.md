@@ -143,16 +143,6 @@ Compares Base FP32 DiT (`28.19 MB`) vs. 8-bit WNN-DiT (`7.27 MB`, `47.68 dB` PSN
 
 ---
 
-## 4. Rebuilding the Paper PDF
-
-```bash
-cd paper
-pdflatex -interaction=nonstopmode paper.tex
-pdflatex -interaction=nonstopmode paper.tex
-```
-
----
-
 ## Citation
 
 ```bibtex

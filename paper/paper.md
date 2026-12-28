@@ -1,7 +1,7 @@
 # From Continuous Foundation Models to Integer-Routed Architectures: Multiplication-Free Quantization, Concept-Bundle Attention, and Fused C/Vulkan Execution
 
 **Ankur Pawar**  
-Gen AI Engineer, Systango, Indore, India  
+Independent Researcher, Indore, India  
 `ankur.pawar97@gmail.com`
 
 ## Abstract

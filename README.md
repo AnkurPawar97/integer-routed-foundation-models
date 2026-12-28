@@ -5,7 +5,7 @@
 
 Official code, benchmarks, and paper for:
 > **From Continuous Foundation Models to Integer-Routed Architectures: Multiplication-Free Quantization, Concept-Bundle Attention, and Fused C/Vulkan Execution**  
-> *Ankur Pawar — Gen AI Engineer, Systango, Indore, India (`ankur.pawar97@gmail.com`)*
+> *Ankur Pawar — Independent Researcher, Indore, India (`ankur.pawar97@gmail.com`)*
 
 - **Read the Paper:** [`paper/paper.pdf`](paper/paper.pdf) | [`paper/paper.md`](paper/paper.md) | [`paper/paper.tex`](paper/paper.tex)
 - **License:** [MIT License](LICENSE)
@@ -152,7 +152,7 @@ Compares Base FP32 DiT (`28.19 MB`) vs. 8-bit WNN-DiT (`7.27 MB`, `47.68 dB` PSN
 @article{pawar2026integer,
   title={From Continuous Foundation Models to Integer-Routed Architectures: Multiplication-Free Quantization, Concept-Bundle Attention, and Fused C/Vulkan Execution},
   author={Pawar, Ankur},
-  institution={Systango, Indore, India},
+  institution={Independent Researcher, Indore, India},
   year={2026}
 }
 ```

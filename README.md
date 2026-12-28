@@ -1,5 +1,8 @@
 # From Continuous Foundation Models to Integer-Routed Architectures
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25717382.svg)](https://doi.org/10.5281/zenodo.25717382)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Official code, benchmarks, and paper for:
 > **From Continuous Foundation Models to Integer-Routed Architectures: Multiplication-Free Quantization, Concept-Bundle Attention, and Fused C/Vulkan Execution**  
 > *Ankur Pawar — Gen AI Engineer, Systango, Indore, India (`ankur.pawar97@gmail.com`)*
